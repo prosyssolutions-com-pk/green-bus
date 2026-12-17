@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Projects | Karachi Breeze Green Line</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+            rel="stylesheet">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet">
+        <!-- Font-Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <!-- Tailwind Configuration -->
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "surface-container-low": "#f6f3f2",
+                            "primary-fixed-dim": "#a0d74d",
+                            "background": "#fcf9f8",
+                            "error-container": "#ffdad6",
+                            "primary-container": "#a5dc51",
+                            "on-tertiary-fixed-variant": "#723600",
+                            "on-primary-container": "#3e5f00",
+                            "outline-variant": "#c3c9b3",
+                            "inverse-surface": "#303030",
+                            "on-primary-fixed-variant": "#324f00",
+                            "surface": "#fcf9f8",
+                            "secondary-fixed-dim": "#ffaaf4",
+                            "surface-dim": "#dcd9d9",
+                            "on-tertiary": "#ffffff",
+                            "on-tertiary-container": "#884200",
+                            "tertiary-fixed": "#ffdcc6",
+                            "on-secondary": "#ffffff",
+                            "tertiary-container": "#ffbd91",
+                            "surface-tint": "#446900",
+                            "secondary": "#943a8f",
+                            "on-surface": "#1b1c1c",
+                            "on-error-container": "#93000a",
+                            "inverse-on-surface": "#f3f0f0",
+                            "on-surface-variant": "#434938",
+                            "on-secondary-fixed-variant": "#781f76",
+                            "outline": "#737a66",
+                            "on-secondary-container": "#7d247a",
+                            "error": "#ba1a1a",
+                            "tertiary-fixed-dim": "#ffb786",
+                            "inverse-primary": "#a0d74d",
+                            "on-primary-fixed": "#121f00",
+                            "surface-container-lowest": "#ffffff",
+                            "secondary-fixed": "#ffd7f5",
+                            "primary": "#446900",
+                            "secondary-container": "#ff97f4",
+                            "surface-container-highest": "#e4e2e1",
+                            "surface-bright": "#fcf9f8",
+                            "primary-fixed": "#bbf466",
+                            "on-primary": "#ffffff",
+                            "surface-container": "#f0eded",
+                            "on-error": "#ffffff",
+                            "tertiary": "#954900",
+                            "on-secondary-fixed": "#380038",
+                            "surface-container-high": "#eae7e7",
+                            "on-tertiary-fixed": "#311400",
+                            "surface-variant": "#e4e2e1",
+                            "on-background": "#1b1c1c"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "xs": "4px",
+                            "margin-mobile": "16px",
+                            "sm": "12px",
+                            "base": "8px",
+                            "xxl": "48px",
+                            "md": "16px",
+                            "gutter": "16px",
+                            "margin-desktop": "64px",
+                            "lg": "24px",
+                            "xl": "32px"
+                        },
+                        "fontFamily": {
+                            "headline-xl": ["Montserrat"],
+                            "headline-md": ["Montserrat"],
+                            "button": ["Inter"],
+                            "label-caps": ["Inter"],
+                            "headline-xl-mobile": ["Montserrat"],
+                            "headline-sm": ["Montserrat"],
+                            "body-lg": ["Inter"],
+                            "headline-lg": ["Montserrat"],
+                            "body-sm": ["Inter"]
+                        },
+                        "fontSize": {
+                            "headline-xl": ["64px", { "lineHeight": "76px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-md": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+                            "button": ["18px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                            "label-caps": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "headline-xl-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                            "headline-sm": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }],
+                            "body-sm": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                        }
+                    },
+                },
+            }
+        </script>
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+
+            .glass-panel {
+                background: rgba(255, 252, 251, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+            }
+
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+
+            .glass-card {
+                background: rgba(255, 255, 255, 0.8);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+            }
+
+            .timeline-line {
+                background: linear-gradient(to bottom, transparent, #446900 15%, #446900 85%, transparent);
+            }
+
+            .bento-grid {
+                display: grid;
+                grid-template-columns: repeat(12, 1fr);
+                gap: 24px;
+            }
+        </style>
+    </head>
+
+    <body
+        class="bg-background text-on-background font-body-sm selection:bg-primary-container selection:text-on-primary-container">
+        <!-- TopNavBar -->
+        <header class="fixed top-0 left-0 right-0 z-50 bg-surface shadow-sm h-20 transition-all duration-300">
+            <nav
+                class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full max-w-[1280px] mx-auto h-full">
+                <div class="h-12 w-auto flex items-center">
+                    <a href="./index.html" class="flex items-center h-10">
+                        <img src="./images/green-bus.png" alt="Karachi Breeze Logo"
+                            class="h-full w-auto object-contain">
+                    </a>
+
+                </div>
+                <!-- Desktop Links -->
+                <div class="hidden md:flex gap-xl items-center">
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-button text-button"
+                        href="./index.html">Home</a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-button text-button"
+                        href="./about.html">About</a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-button text-button"
+                        href="./service.html">Services</a>
+                    <a class="text-primary border-b-2 border-primary pb-1 font-button text-button"
+                        href="./project.html">Projects</a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-button text-button"
+                        href="./contact.html">Contact</a>
+                </div>
+                <button
+                    class="bg-primary text-on-primary px-lg py-sm rounded-xl font-button text-button hover:bg-surface-tint active:scale-95 transition-all duration-150">
+                    Plan Journey
+                </button>
+                <button class="md:hidden p-2 text-on-surface">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </nav>
+        </header>
+
+        <main class="pt-20">
+            <!-- Hero Section -->
+            <section
+                class="relative h-[870px] flex items-center overflow-hidden transition-all duration-700 opacity-100 translate-y-0">
+                <div class="absolute inset-0 z-0">
+                    <img alt="Architectural Render" class="w-full h-full object-cover"
+                        data-alt="A highly detailed architectural rendering of a futuristic Karachi Breeze transit station at sunset. The structure features sweeping white aerodynamic curves and expansive glass panels reflecting a warm golden sky. In the foreground, a sleek lime green bus is docked at a platform with commuters. The environment is clean, modern, and high-contrast, showcasing a premium urban infrastructure project with soft ambient shadows and vibrant lighting."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsEQyNOAdYNbaTszpx_uM3QBytfOxmpdsj3TJ8a7cNfdkmsdJXlLx_YuYOCYdHfjmdTWPzh2P2G7uUwWcXNL32AwB0-gXwPRtxUTyekAt5bNjYfoGRXCWfXZqwSnJE-AxEY-7RPkdHdQ_LVhkO_L2Ouz6bqWyaArBIlq-PLJ-zIrXV0FqoGFxOrHr3_jgTQ4R1ATRgzL5M80slnmtEY8ouq3Sk8as8_CjaNJIcEAfoVzVuK2TbBH6qOkrmg3eAARrFms1Rvs__2N8">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent"></div>
+                </div>
+                <div class="relative z-10 w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+                    <div class="max-w-2xl space-y-md">
+                        <span
+                            class="inline-block bg-primary-container text-on-primary-container px-md py-xs rounded-full font-label-caps text-label-caps uppercase tracking-widest">Ongoing
+                            Expansion</span>
+                        <h1
+                            class="text-white font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl">
+                            Designing the Pulse of Karachi.</h1>
+                        <p class="text-surface-variant font-body-lg text-body-lg max-w-lg">We are transforming urban
+                            mobility through a network of high-capacity BRT lines, creating a sustainable and efficient
+                            future for 20 million citizens.</p>
+                        <div class="flex gap-md pt-base">
+                            <button
+                                class="bg-primary text-on-primary px-xl py-md rounded-xl font-button text-button shadow-lg">View
+                                Roadmap</button>
+                            <button
+                                class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-xl py-md rounded-xl font-button text-button hover:bg-white/20 transition-all">Impact
+                                Report</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Featured Projects: Bento Grid -->
+            <section
+                class="py-xxl px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto transition-all duration-700 opacity-100 translate-y-0">
+                <div class="mb-xl">
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Featured Projects</h2>
+                    <p class="text-on-surface-variant font-body-sm text-body-sm">Pioneering transit-oriented development
+                        across the metropolis.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-lg h-auto md:h-[600px]">
+                    <!-- Green Line Corridor -->
+                    <div class="md:col-span-8 group relative overflow-hidden rounded-[24px] shadow-sm bg-white">
+                        <img alt="Green Line Corridor"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            data-alt="A wide-angle aerial shot of the Karachi Breeze Green Line dedicated bus corridor cutting through a bustling city landscape. The road is marked with vibrant green lanes and clean white dividers, contrasting with the warm-toned city surroundings. Professional architectural photography style with a focus on geometric precision and modern urban planning. The morning light is soft, creating long, subtle shadows."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLHEyj-XvitwcC6I7bdeHJwEHmkUU8h7xp88Be7ZUwRg54-BL-ONbCXliPCqKLzJTNClrC2KMV3h_b-OhX1iLUTktfJAaXg-0_EJfOrblWig5lwAGcJkX-7sYa75su-JebOsV2ptehjcyw6bjMgAn48tCmdv92csTYGZJZMdh-9RoaoI6x_hEzd8Ze_42MJg-Z5ouZ3_zet1vDnJl5e2izSk24Cht9KPYKghf9TetcvgjXffvABaStqS9SIOahnjR5uMkgfqzhh5Y">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-xl">
+                            <div class="flex items-center gap-base mb-xs">
+                                <span class="w-3 h-3 rounded-full bg-primary-container"></span>
+                                <span class="text-white font-label-caps text-label-caps">Operational</span>
+                            </div>
+                            <h3 class="text-white font-headline-sm text-headline-sm mb-xs">Green Line Corridor Detail
+                            </h3>
+                            <p class="text-surface-variant font-body-sm text-body-sm max-w-xl">Spanning 21 km from
+                                Surjani Town to Numaish, this corridor features 22 state-of-the-art stations and serves
+                                300,000+ daily commuters.</p>
+                        </div>
+                    </div>
+                    <!-- Station Architecture -->
+                    <div class="md:col-span-4 group relative overflow-hidden rounded-[24px] shadow-sm bg-white">
+                        <img alt="Modern Station"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            data-alt="Close-up detail of a modern Karachi Breeze bus station architecture. The design features a minimalist cantilevered roof with integrated solar panels and sleek gray aluminum cladding. Warm, recessed LED lighting illuminates the platform area during twilight. The image captures a high-end corporate aesthetic with clean lines and premium materials like glass and steel, set against a deep blue evening sky."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSddJeLv96ECCjJ9b-t8EFylMymu94CEZWlpbCZ9V1EMGwPQg7RmdFc2eMWYDEjG7zugxAhw92MTgP2GJqYRjZ8LE_LyMse8Lv30AuHnmYK8bqFSM0dMMaxYSfY-QYrILldqV14CHc2BHxzHAfkPFQjnSp2qEATVGckJO9KfSJ88RDucd-zgclsPXGDxCYo4JE7rtcHKCrJ9AzOtWcx1yweXwGGvwuBsd5ifps3iDQ4ooWeykzPn1XcqxypwOhGKounK2PdspL1CY">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-xl">
+                            <h3 class="text-white font-headline-sm text-headline-sm mb-xs">Station Architecture</h3>
+                            <p class="text-surface-variant font-body-sm text-body-sm">Designed with accessibility and
+                                climate-control at the core.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Future Roadmap: Horizontal Scroll / Flex -->
+            <section class="bg-surface-container-low py-xxl transition-all duration-700 opacity-100 translate-y-0">
+                <div class="px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+                    <div class="flex justify-between items-end mb-xl">
+                        <div>
+                            <h2 class="font-headline-md text-headline-md text-on-surface">The Future Network</h2>
+                            <p class="text-on-surface-variant font-body-sm text-body-sm">Upcoming routes connecting
+                                every corner of the city.</p>
+                        </div>
+                        <div class="hidden md:flex gap-base">
+                            <button
+                                class="p-sm rounded-full border border-outline hover:bg-surface-container-high transition-colors"><span
+                                    class="material-symbols-outlined">chevron_left</span></button>
+                            <button
+                                class="p-sm rounded-full border border-outline hover:bg-surface-container-high transition-colors"><span
+                                    class="material-symbols-outlined">chevron_right</span></button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+                        <!-- Red Line -->
+                        <div
+                            class="bg-surface p-xl rounded-[32px] border border-outline-variant hover:shadow-lg transition-all duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-error/10 flex items-center justify-center mb-lg">
+                                <span class="material-symbols-outlined text-error"
+                                    style="font-variation-settings: 'FILL' 1;">directions_bus</span>
+                            </div>
+                            <h4 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Red Line</h4>
+                            <p class="text-on-surface-variant font-body-sm text-body-sm mb-lg">Connecting Model Colony
+                                to Numaish, this 26km project integrates biogas technology for sustainable energy.</p>
+                            <div class="pt-md border-t border-outline-variant flex justify-between items-center">
+                                <span class="text-error font-label-caps text-label-caps">Status: Construction</span>
+                                <span class="text-on-surface-variant font-label-caps text-label-caps">ETA: 2025</span>
+                            </div>
+                        </div>
+                        <!-- Yellow Line -->
+                        <div
+                            class="bg-surface p-xl rounded-[32px] border border-outline-variant hover:shadow-lg transition-all duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-[#FFD600]/10 flex items-center justify-center mb-lg">
+                                <span class="material-symbols-outlined text-[#8B7500]"
+                                    style="font-variation-settings: 'FILL' 1;">map</span>
+                            </div>
+                            <h4 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Yellow Line</h4>
+                            <p class="text-on-surface-variant font-body-sm text-body-sm mb-lg">A 21km route from Landhi
+                                to Numaish, set to revitalize the industrial transit hub and reduce Korangi traffic.</p>
+                            <div class="pt-md border-t border-outline-variant flex justify-between items-center">
+                                <span class="text-[#8B7500] font-label-caps text-label-caps">Status: Planning</span>
+                                <span class="text-on-surface-variant font-label-caps text-label-caps">ETA: 2026</span>
+                            </div>
+                        </div>
+                        <!-- Blue Line -->
+                        <div
+                            class="bg-surface p-xl rounded-[32px] border border-outline-variant hover:shadow-lg transition-all duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-lg">
+                                <span class="material-symbols-outlined text-secondary"
+                                    style="font-variation-settings: 'FILL' 1;">architecture</span>
+                            </div>
+                            <h4 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Blue Line</h4>
+                            <p class="text-on-surface-variant font-body-sm text-body-sm mb-lg">Bridging the Northern
+                                Bypass to Gurumandir, providing rapid access for commuters from the city's outskirts.
+                            </p>
+                            <div class="pt-md border-t border-outline-variant flex justify-between items-center">
+                                <span class="text-secondary font-label-caps text-label-caps">Status: Proposed</span>
+                                <span class="text-on-surface-variant font-label-caps text-label-caps">ETA: TBD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Community Impact -->
+            <section
+                class="py-xxl px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto transition-all duration-700 opacity-100 translate-y-0">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-xxl items-center">
+                    <div class="space-y-lg">
+                        <div>
+                            <h2 class="font-headline-md text-headline-md text-on-surface">Impact Beyond Transit</h2>
+                            <p class="text-on-surface-variant font-body-sm text-body-sm">How Breeze is reshaping the
+                                socio-economic fabric of Karachi.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-md">
+                            <div class="bg-surface p-lg rounded-2xl shadow-sm border border-outline-variant">
+                                <div class="text-primary font-headline-sm text-headline-sm">45%</div>
+                                <div class="text-on-surface-variant font-label-caps text-label-caps">Travel Time Reduced
+                                </div>
+                            </div>
+                            <div class="bg-surface p-lg rounded-2xl shadow-sm border border-outline-variant">
+                                <div class="text-primary font-headline-sm text-headline-sm">300k</div>
+                                <div class="text-on-surface-variant font-label-caps text-label-caps">Daily Passengers
+                                </div>
+                            </div>
+                            <div class="bg-surface p-lg rounded-2xl shadow-sm border border-outline-variant">
+                                <div class="text-primary font-headline-sm text-headline-sm">22%</div>
+                                <div class="text-on-surface-variant font-label-caps text-label-caps">Less Carbon
+                                    Emissions</div>
+                            </div>
+                            <div class="bg-surface p-lg rounded-2xl shadow-sm border border-outline-variant">
+                                <div class="text-primary font-headline-sm text-headline-sm">150+</div>
+                                <div class="text-on-surface-variant font-label-caps text-label-caps">New Local Jobs
+                                </div>
+                            </div>
+                        </div>
+                        <blockquote
+                            class="border-l-4 border-primary pl-lg py-sm italic text-on-surface-variant font-body-lg text-body-lg">
+                            "The Green Line has changed my daily life. I used to spend 2 hours in traffic; now I'm home
+                            in 40 minutes, spending quality time with my family."
+                            <cite class="block mt-base not-italic font-bold text-on-surface">— Ahmed Khan, Business
+                                Owner in Saddar</cite>
+                        </blockquote>
+                    </div>
+                    <div class="relative rounded-[32px] overflow-hidden aspect-square">
+                        <img alt="Community Life" class="w-full h-full object-cover"
+                            data-alt="A vibrant, cinematic shot of a lively market street in Karachi near a new Breeze transit station. People of various ages are seen walking comfortably on wide, clean sidewalks. The background features the sleek station architecture integrated with traditional local shops. The lighting is warm and welcoming, reflecting a sense of community growth and prosperity. The color palette mixes modern lime green with earthy city tones."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiDI2Q8uW4l6xqdizPvzU-qf-lTpDYGORSax0mrXq35zBT00DE02weed48v8BjWGNHKscQlE_V9Xtxvz8-VK5n1-Ev33fYTDH4OImdtbWY0bRyVBZZOd8FY2QFD7zkoRU5aoUE57VVZ-jWmQBeq7HwIut106vWixzHXTkyI2X2316IysPIfaSBDMfm2v0-syxmun4KnSa3AZUhcaHeyYdnedJNimiYFyuci5L2ru4sldPabQyGQm50L64lEyftN6ScACdRCyMBFIo">
+                        <div class="absolute bottom-md left-md right-md bg-white/80 backdrop-blur-md p-lg rounded-2xl">
+                            <div class="flex items-center gap-md">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                                    <span class="material-symbols-outlined">diversity_3</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-on-surface">Community Growth</h5>
+                                    <p class="text-on-surface-variant text-sm">Empowering local small businesses through
+                                        better connectivity.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Live Statistics WebGL / Animation Placeholder -->
+            <section
+                class="py-xxl px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto text-center transition-all duration-700 opacity-100 translate-y-0">
+                <div class="bg-primary-container/20 rounded-[48px] p-xxl relative overflow-hidden">
+                    <!-- Abstract background pattern placeholder if needed -->
+                    <div class="relative z-10 space-y-md">
+                        <h2 class="font-headline-md text-headline-md text-primary">Join the Transit Revolution</h2>
+                        <p class="text-on-surface-variant font-body-lg text-body-lg max-w-xl mx-auto">Download our
+                            comprehensive 2030 Vision Plan and see how we are building a world-class transit system for
+                            the city of lights.</p>
+                        <div class="flex justify-center gap-md pt-lg">
+                            <button
+                                class="bg-primary text-on-primary px-xl py-md rounded-xl font-button text-button flex items-center gap-base">
+                                <span class="material-symbols-outlined">download</span>
+                                Download Vision 2030
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer
+            class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-lg px-margin-desktop py-xxl w-full max-w-[1280px] mx-auto">
+                <div class="flex flex-col gap-md">
+                    <span
+                        class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed-dim">Karachi
+                        Breeze</span>
+                    <p class="text-on-surface-variant text-body-sm font-body-sm">
+                        Modernizing Karachi's transport landscape with sustainability and safety at the core of every
+                        route.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-sm">
+                    <h6 class="text-label-caps font-label-caps text-primary dark:text-primary-fixed-dim font-bold">Quick
+                        Links</h6>
+                    <a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim underline decoration-2 underline-offset-4 transition-all duration-200"
+                        href="#">About Green Line</a>
+                    <a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim underline decoration-2 underline-offset-4 transition-all duration-200"
+                        href="#">Routes &amp; Stations</a>
+                    <a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim underline decoration-2 underline-offset-4 transition-all duration-200"
+                        href="#">Breeze Smart Card</a>
+                </div>
+                <div class="flex flex-col gap-sm">
+                    <h6 class="text-label-caps font-label-caps text-primary dark:text-primary-fixed-dim font-bold">
+                        Contact Info</h6>
+                    <p class="text-on-surface-variant text-body-sm">Central Control Room, Numaish, Karachi</p>
+                    <p class="text-on-surface-variant text-body-sm">Helpline: 111-BREEZE (273393)</p>
+                    <p class="text-on-surface-variant text-body-sm">info@karachibreeze.pk</p>
+                </div>
+                <div class="flex flex-col gap-sm">
+                    <h6 class="text-label-caps font-label-caps text-primary dark:text-primary-fixed-dim font-bold">
+                        Social Media</h6>
+                    <div class="flex gap-md">
+
+
+
+
+
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="px-margin-desktop py-lg border-t border-outline-variant/30 text-center">
+                <p class="text-label-caps font-label-caps text-on-surface-variant">© 2027 Karachi Breeze Green Line. All
+                    Rights Reserved.</p>
+            </div>
+        </footer>
+        <script>
+            // Micro-interactions for header
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.classList.add('h-16', 'bg-white/90', 'backdrop-blur-md');
+                    header.classList.remove('h-20');
+                } else {
+                    header.classList.remove('h-16', 'bg-white/90', 'backdrop-blur-md');
+                    header.classList.add('h-20');
+                }
+            });
+
+            // Simple Intersection Observer for reveal effects
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        </script>
+
+
+    </body>
+
+</html>

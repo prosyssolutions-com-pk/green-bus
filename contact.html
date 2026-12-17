@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Contact Us - Karachi Breeze Green Line</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Montserrat:wght@100..900&amp;display=swap"
+            rel="stylesheet">
+        <!-- Font-Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "surface-container-low": "#f6f3f2",
+                            "primary-fixed-dim": "#a0d74d",
+                            "background": "#fcf9f8",
+                            "error-container": "#ffdad6",
+                            "primary-container": "#a5dc51",
+                            "on-tertiary-fixed-variant": "#723600",
+                            "on-primary-container": "#3e5f00",
+                            "outline-variant": "#c3c9b3",
+                            "inverse-surface": "#303030",
+                            "on-primary-fixed-variant": "#324f00",
+                            "surface": "#fcf9f8",
+                            "secondary-fixed-dim": "#ffaaf4",
+                            "surface-dim": "#dcd9d9",
+                            "on-tertiary": "#ffffff",
+                            "on-tertiary-container": "#884200",
+                            "tertiary-fixed": "#ffdcc6",
+                            "on-secondary": "#ffffff",
+                            "tertiary-container": "#ffbd91",
+                            "surface-tint": "#446900",
+                            "secondary": "#943a8f",
+                            "on-surface": "#1b1c1c",
+                            "on-error-container": "#93000a",
+                            "inverse-on-surface": "#f3f0f0",
+                            "on-surface-variant": "#434938",
+                            "on-secondary-fixed-variant": "#781f76",
+                            "outline": "#737a66",
+                            "on-secondary-container": "#7d247a",
+                            "error": "#ba1a1a",
+                            "tertiary-fixed-dim": "#ffb786",
+                            "inverse-primary": "#a0d74d",
+                            "on-primary-fixed": "#121f00",
+                            "surface-container-lowest": "#ffffff",
+                            "secondary-fixed": "#ffd7f5",
+                            "primary": "#446900",
+                            "secondary-container": "#ff97f4",
+                            "surface-container-highest": "#e4e2e1",
+                            "surface-bright": "#fcf9f8",
+                            "primary-fixed": "#bbf466",
+                            "on-primary": "#ffffff",
+                            "surface-container": "#f0eded",
+                            "on-error": "#ffffff",
+                            "tertiary": "#954900",
+                            "on-secondary-fixed": "#380038",
+                            "surface-container-high": "#eae7e7",
+                            "on-tertiary-fixed": "#311400",
+                            "surface-variant": "#e4e2e1",
+                            "on-background": "#1b1c1c"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "xs": "4px",
+                            "margin-mobile": "16px",
+                            "sm": "12px",
+                            "base": "8px",
+                            "xxl": "48px",
+                            "md": "16px",
+                            "gutter": "16px",
+                            "margin-desktop": "64px",
+                            "lg": "24px",
+                            "xl": "32px"
+                        },
+                        "fontFamily": {
+                            "headline-xl": ["Montserrat"],
+                            "headline-md": ["Montserrat"],
+                            "button": ["Inter"],
+                            "label-caps": ["Inter"],
+                            "headline-xl-mobile": ["Montserrat"],
+                            "headline-sm": ["Montserrat"],
+                            "body-lg": ["Inter"],
+                            "headline-lg": ["Montserrat"],
+                            "body-sm": ["Inter"]
+                        },
+                        "fontSize": {
+                            "headline-xl": ["64px", { "lineHeight": "76px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-md": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+                            "button": ["18px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                            "label-caps": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "headline-xl-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                            "headline-sm": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }],
+                            "body-sm": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                        }
+                    },
+                },
+            }
+        </script>
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                display: inline-block;
+                line-height: 1;
+            }
+
+            .bento-card {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .bento-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.1);
+            }
+
+            .accordion-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+            }
+
+            .accordion-open .accordion-content {
+                max-height: 200px;
+            }
+
+            .accordion-open .accordion-icon {
+                transform: rotate(180deg);
+            }
+
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+
+
+
+            .timeline-line {
+                background: linear-gradient(to bottom, transparent, #446900 15%, #446900 85%, transparent);
+            }
+        </style>
+    </head>
+
+    <body class="bg-background text-on-surface font-body-sm">
+        <!-- Top Navigation Bar -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-surface shadow-sm h-20 flex items-center">
+            <div
+                class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full max-w-[1280px] mx-auto">
+                <a href="#" class="flex items-center h-10">
+
+                    <img src="./images/green-bus.png" alt="Karachi Breeze Logo" class="h-full w-auto object-contain">
+
+
+                </a>
+                <div class="hidden md:flex items-center gap-xl">
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-button text-button"
+                        href="./index.html">Home</a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-button text-button"
+                        href="./about.html">About</a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-button text-button"
+                        href="./service.html">Services</a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-button text-button"
+                        href="./project.html">Projects</a>
+                    <a class="text-primary border-b-2 border-primary pb-1 font-button text-button"
+                        href="./contact.html">Contact</a>
+                </div>
+                <button
+                    class="bg-primary text-on-primary px-lg py-sm rounded-xl font-button text-button hover:bg-surface-tint transition-all active:scale-95">
+                    Plan Journey
+                </button>
+                <button class="md:hidden p-2 text-on-surface">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </nav>
+        <main class="pt-20">
+            <!-- Hero Section -->
+            <section class="relative w-full h-[500px] overflow-hidden flex items-center">
+                <div class="absolute inset-0 z-0">
+                    <img class="w-full h-full object-cover"
+                        data-alt="A professional and friendly customer support representative wearing a modern headset, smiling warmly in a bright, clean, corporate office environment. The background is softly blurred with hints of Karachi Breeze brand colors like soft green and purple. The lighting is natural and high-key, creating a reliable and accessible atmosphere for a modern transit service helpline."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0VcaCG-Ao60LNt59vek9rGoFV8GiFYSWH71Q6GA-3wmYruaHvRYQ4udyzRji9kz7OkAiRG626cF4aC-Py631RnRsyvviEhV0gMXQz4i1YW0kfl3hFMS7mwQxI_kEWfzO_6wr8GCH9kfYk_BH4osPEmcxjV3059GJHZg4eVelYxkawCIn8kSjeAwIdMX59J8a79zYMzi24Nw6XsRf-1Cx22VcdZo_4gZKm_HzxXhDB0p76yDGGmESL5L5ni2Ud8tFX6oJvN5gx1A0">
+                    <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent">
+                    </div>
+                </div>
+                <div class="relative z-10 px-margin-mobile md:px-margin-desktop w-full max-w-[1280px] mx-auto">
+                    <div class="max-w-2xl">
+                        <span class="text-secondary font-label-caps text-label-caps mb-md block">GET IN TOUCH</span>
+                        <h1 class="text-headline-xl-mobile md:text-headline-xl font-headline-xl text-on-surface mb-lg">
+                            How can we help you today?</h1>
+                        <p class="text-body-lg font-body-lg text-on-surface-variant mb-xl">Our team is dedicated to
+                            providing you with the best transit experience. Whether it's a query about timings, a lost
+                            item, or general feedback, we're here to listen.</p>
+                        <div class="flex flex-wrap gap-md">
+                            <div
+                                class="flex items-center gap-sm bg-primary-container/30 px-md py-sm rounded-full border border-primary-container">
+                                <span class="material-symbols-outlined text-primary" data-icon="call">call</span>
+                                <span class="font-medium">111-BRT-KHI</span>
+                            </div>
+                            <div class="flex items-center gap-sm bg-surface-container-high px-md py-sm rounded-full">
+                                <span class="material-symbols-outlined text-secondary" data-icon="mail">mail</span>
+                                <span class="font-medium">support@karachibreeze.pk</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Info Grid & Form -->
+            <section class="py-xxl px-margin-mobile md:px-margin-desktop w-full max-w-[1280px] mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+                    <!-- Contact Info Side -->
+                    <div class="lg:col-span-5 space-y-lg">
+                        <div
+                            class="bento-card bg-surface-container-lowest p-xl rounded-xl shadow-sm border-l-4 border-primary">
+                            <div class="flex items-start gap-md">
+                                <div class="bg-primary-container p-sm rounded-lg">
+                                    <span class="material-symbols-outlined text-on-primary-container"
+                                        data-icon="location_on">location_on</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Head Office</h3>
+                                    <p class="text-on-surface-variant">SIDCL Office, 5th Floor, PRC Towers, Lalazar,
+                                        Karachi, Pakistan</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="bento-card bg-surface-container-lowest p-xl rounded-xl shadow-sm border-l-4 border-secondary">
+                            <div class="flex items-start gap-md">
+                                <div class="bg-secondary-container p-sm rounded-lg">
+                                    <span class="material-symbols-outlined text-on-secondary-container"
+                                        data-icon="schedule">schedule</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Operational
+                                        Hours</h3>
+                                    <p class="text-on-surface-variant">Mon - Sun: 06:00 AM - 10:00 PM</p>
+                                    <p class="text-on-surface-variant text-sm mt-xs">Helpline available 24/7 for
+                                        emergencies.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="bento-card bg-primary text-on-primary p-xl rounded-xl shadow-lg relative overflow-hidden">
+                            <div class="relative z-10">
+                                <h3 class="text-headline-sm font-headline-sm mb-sm">Lost something?</h3>
+                                <p class="text-primary-fixed-dim mb-lg">Visit our central Lost &amp; Found center at
+                                    Numaish Station or call us immediately with your trip details.</p>
+                                <button
+                                    class="bg-white text-primary px-lg py-sm rounded-lg font-button text-button hover:bg-primary-fixed-dim transition-colors">
+                                    Report Item
+                                </button>
+                            </div>
+                            <span
+                                class="material-symbols-outlined absolute -bottom-4 -right-4 text-white/10 text-[120px] rotate-12"
+                                data-icon="search">search</span>
+                        </div>
+                    </div>
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7 bg-white p-xl md:p-xxl rounded-xl shadow-sm">
+                        <h2 class="text-headline-md font-headline-md text-on-surface mb-md">Send us a Message</h2>
+                        <p class="text-on-surface-variant mb-xl">Fill out the form below and our team will get back to
+                            you within 24 hours.</p>
+                        <form class="space-y-lg">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                                <div class="space-y-xs">
+                                    <label class="text-label-caps font-label-caps text-on-surface-variant">FULL
+                                        NAME</label>
+                                    <input
+                                        class="w-full bg-surface-container-low border-none rounded-xl px-md py-sm focus:ring-2 focus:ring-primary"
+                                        placeholder="John Doe" type="text">
+                                </div>
+                                <div class="space-y-xs">
+                                    <label class="text-label-caps font-label-caps text-on-surface-variant">EMAIL
+                                        ADDRESS</label>
+                                    <input
+                                        class="w-full bg-surface-container-low border-none rounded-xl px-md py-sm focus:ring-2 focus:ring-primary"
+                                        placeholder="john@example.com" type="email">
+                                </div>
+                            </div>
+                            <div class="space-y-xs">
+                                <label class="text-label-caps font-label-caps text-on-surface-variant">SUBJECT</label>
+                                <select
+                                    class="w-full bg-surface-container-low border-none rounded-xl px-md py-sm focus:ring-2 focus:ring-primary">
+                                    <option>General Inquiry</option>
+                                    <option>Lost &amp; Found</option>
+                                    <option>Breeze Card Issue</option>
+                                    <option>Feedback / Suggestion</option>
+                                </select>
+                            </div>
+                            <div class="space-y-xs">
+                                <label class="text-label-caps font-label-caps text-on-surface-variant">MESSAGE</label>
+                                <textarea
+                                    class="w-full bg-surface-container-low border-none rounded-xl px-md py-sm focus:ring-2 focus:ring-primary"
+                                    placeholder="How can we help?" rows="4"></textarea>
+                            </div>
+                            <button
+                                class="w-full bg-primary text-on-primary py-md rounded-xl font-button text-button hover:bg-surface-tint transition-all shadow-md"
+                                type="submit">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            <!-- Map Section -->
+            <section class="py-xxl bg-surface-container-low">
+                <div class="px-margin-mobile md:px-margin-desktop w-full max-w-[1280px] mx-auto text-center mb-xl">
+                    <h2 class="text-headline-md font-headline-md text-on-surface mb-sm">The Green Line Corridor</h2>
+                    <p class="text-on-surface-variant">Spanning from Surjani Town to Numaish, serving the heart of
+                        Karachi.</p>
+                </div>
+                <div class="h-[450px] w-full relative">
+                    <img class="w-full h-full object-cover"
+                        data-alt="A stylized, clean digital map of Karachi city focusing on the main transport corridor from Surjani Town to Numaish. The map features a prominent bright green line representing the Karachi Breeze transit route, with clean white and light grey station markers. The aesthetic is modern and professional, using a minimalist color palette of whites, greys, and vibrant greens to indicate urban mobility and connectivity."
+                        data-location="Karachi"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKG9Y4VknIpWtcwmjIQIbLO1C5Ot5GAZz89DC9qFpEnDD25sNrqOr1pl9LPvdHLW9_6CajBusNRtuM661p2wZRADWFrv0led1GPITP-AF5ORj1E5jAdHO60aFLPAwjWTrqB3O5RFM4V3PSNY7mRTFoGrDXgPGfZBb-yQ_OkgHpLlFOJmBYaGrr1iPL69mzYFwj1UPcdHxkWkBFd11I9iRl7RmnYPDf2nnCtqFBZZn6qRQ5aKwGm0lvqiF1yVosOKuizitvTSY40cE">
+                    <div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+                    <!-- Interactive Markers Overlay Simulation -->
+                    <div
+                        class="absolute top-1/4 left-1/3 bg-white px-md py-xs rounded-full shadow-lg flex items-center gap-xs animate-bounce">
+                        <span class="material-symbols-outlined text-primary" data-icon="directions_bus"
+                            style="font-variation-settings: 'FILL' 1;">directions_bus</span>
+                        <span class="font-bold text-sm">Surjani Town</span>
+                    </div>
+                    <div class="absolute bottom-1/4 right-1/3 bg-white px-md py-xs rounded-full shadow-lg flex items-center gap-xs animate-bounce"
+                        style="animation-delay: 1s">
+                        <span class="material-symbols-outlined text-secondary" data-icon="directions_bus"
+                            style="font-variation-settings: 'FILL' 1;">directions_bus</span>
+                        <span class="font-bold text-sm">Numaish</span>
+                    </div>
+                </div>
+            </section>
+            <!-- FAQ Section -->
+            <section class="py-xxl px-margin-mobile md:px-margin-desktop w-full max-w-4xl mx-auto">
+                <div class="text-center mb-xl">
+                    <h2 class="text-headline-md font-headline-md text-on-surface mb-md">Frequently Asked Questions</h2>
+                    <div class="relative max-w-xl mx-auto">
+                        <input
+                            class="w-full pl-xl pr-md py-sm bg-white border-outline-variant rounded-full focus:ring-2 focus:ring-primary"
+                            id="faq-search" placeholder="Search for questions..." type="text">
+                        <span
+                            class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant"
+                            data-icon="search">search</span>
+                    </div>
+                </div>
+                <div class="space-y-md">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item group bg-white rounded-xl border border-outline-variant overflow-hidden">
+                        <button class="w-full px-xl py-lg flex justify-between items-center text-left"
+                            onclick="toggleFAQ(this)">
+                            <span class="text-body-lg font-semibold text-on-surface">How can I get a Breeze Card?</span>
+                            <span class="material-symbols-outlined accordion-icon transition-transform duration-300"
+                                data-icon="expand_more">expand_more</span>
+                        </button>
+                        <div class="accordion-content px-xl border-t border-outline-variant/30">
+                            <div class="py-lg text-on-surface-variant">
+                                Breeze Cards are available at all Green Line BRT stations. You can purchase them from
+                                the Ticket Vending Machines (TVMs) or the station counters. A valid CNIC is recommended
+                                for registration.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 2 -->
+                    <div class="faq-item group bg-white rounded-xl border border-outline-variant overflow-hidden">
+                        <button class="w-full px-xl py-lg flex justify-between items-center text-left"
+                            onclick="toggleFAQ(this)">
+                            <span class="text-body-lg font-semibold text-on-surface">What should I do if I lose my
+                                card?</span>
+                            <span class="material-symbols-outlined accordion-icon transition-transform duration-300"
+                                data-icon="expand_more">expand_more</span>
+                        </button>
+                        <div class="accordion-content px-xl border-t border-outline-variant/30">
+                            <div class="py-lg text-on-surface-variant">
+                                If your card is registered with your CNIC, visit the Numaish or Surjani Customer Centers
+                                to block the old card and transfer the balance to a new one. Unregistered cards cannot
+                                be recovered.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 3 -->
+                    <div class="faq-item group bg-white rounded-xl border border-outline-variant overflow-hidden">
+                        <button class="w-full px-xl py-lg flex justify-between items-center text-left"
+                            onclick="toggleFAQ(this)">
+                            <span class="text-body-lg font-semibold text-on-surface">What are the operational
+                                timings?</span>
+                            <span class="material-symbols-outlined accordion-icon transition-transform duration-300"
+                                data-icon="expand_more">expand_more</span>
+                        </button>
+                        <div class="accordion-content px-xl border-t border-outline-variant/30">
+                            <div class="py-lg text-on-surface-variant">
+                                The Green Line service operates daily from 6:00 AM to 10:00 PM. The last bus from both
+                                Surjani and Numaish departs at 10:00 PM sharp.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer
+            class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-lg px-margin-desktop py-xxl w-full max-w-[1280px] mx-auto">
+                <div class="flex flex-col gap-md">
+                    <span
+                        class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed-dim">Karachi
+                        Breeze</span>
+                    <p class="text-on-surface-variant text-body-sm font-body-sm">
+                        Modernizing Karachi's transport landscape with sustainability and safety at the core of every
+                        route.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-sm">
+                    <h6 class="text-label-caps font-label-caps text-primary dark:text-primary-fixed-dim font-bold">Quick
+                        Links</h6>
+                    <a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim underline decoration-2 underline-offset-4 transition-all duration-200"
+                        href="#">About Green Line</a>
+                    <a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim underline decoration-2 underline-offset-4 transition-all duration-200"
+                        href="#">Routes &amp; Stations</a>
+                    <a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim underline decoration-2 underline-offset-4 transition-all duration-200"
+                        href="#">Breeze Smart Card</a>
+                </div>
+                <div class="flex flex-col gap-sm">
+                    <h6 class="text-label-caps font-label-caps text-primary dark:text-primary-fixed-dim font-bold">
+                        Contact Info</h6>
+                    <p class="text-on-surface-variant text-body-sm">Central Control Room, Numaish, Karachi</p>
+                    <p class="text-on-surface-variant text-body-sm">Helpline: 111-BREEZE (273393)</p>
+                    <p class="text-on-surface-variant text-body-sm">info@karachibreeze.pk</p>
+                </div>
+                <div class="flex flex-col gap-sm">
+                    <h6 class="text-label-caps font-label-caps text-primary dark:text-primary-fixed-dim font-bold">
+                        Social Media</h6>
+                    <div class="flex gap-md">
+
+
+
+
+
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="px-margin-desktop py-lg border-t border-outline-variant/30 text-center">
+                <p class="text-label-caps font-label-caps text-on-surface-variant">© 2027 Karachi Breeze Green Line. All
+                    Rights Reserved.</p>
+            </div>
+        </footer>
+        <script>
+            function toggleFAQ(button) {
+                const item = button.parentElement;
+                const isOpen = item.classList.contains('accordion-open');
+
+                // Close all others
+                document.querySelectorAll('.faq-item').forEach(el => {
+                    el.classList.remove('accordion-open');
+                });
+
+                if (!isOpen) {
+                    item.classList.add('accordion-open');
+                }
+            }
+
+            // Simple search filter
+            document.getElementById('faq-search').addEventListener('input', function (e) {
+                const term = e.target.value.toLowerCase();
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    const text = item.innerText.toLowerCase();
+                    if (text.includes(term)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        </script>
+
+
+    </body>
+
+</html>

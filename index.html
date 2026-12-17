@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Karachi Breeze | Green Line Bus Service</title>
+
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Montserrat:wght@100..900&amp;display=swap"
+            rel="stylesheet">
+        <!-- Font-Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+        <style>
+            .glass-card {
+                background: rgba(255, 255, 255, 0.8);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+            }
+
+            .breeze-gradient {
+                background: linear-gradient(135deg, #a5dc51 0%, #446900 100%);
+            }
+
+            @keyframes pulse-soft {
+
+                0%,
+                100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.8;
+                }
+            }
+
+            .animate-pulse-soft {
+                animation: pulse-soft 3s ease-in-out infinite;
+            }
+
+            .timeline-line {
+                background: linear-gradient(to bottom, transparent, #446900 15%, #446900 85%, transparent);
+            }
+
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+        </style>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "surface-container-low": "#f6f3f2",
+                            "primary-fixed-dim": "#a0d74d",
+                            "background": "#fcf9f8",
+                            "error-container": "#ffdad6",
+                            "primary-container": "#a5dc51",
+                            "on-tertiary-fixed-variant": "#723600",
+                            "on-primary-container": "#3e5f00",
+                            "outline-variant": "#c3c9b3",
+                            "inverse-surface": "#303030",
+                            "on-primary-fixed-variant": "#324f00",
+                            "surface": "#fcf9f8",
+                            "secondary-fixed-dim": "#ffaaf4",
+                            "surface-dim": "#dcd9d9",
+                            "on-tertiary": "#ffffff",
+                            "on-tertiary-container": "#884200",
+                            "tertiary-fixed": "#ffdcc6",
+                            "on-secondary": "#ffffff",
+                            "tertiary-container": "#ffbd91",
+                            "surface-tint": "#446900",
+                            "secondary": "#943a8f",
+                            "on-surface": "#1b1c1c",
+                            "on-error-container": "#93000a",
+                            "inverse-on-surface": "#f3f0f0",
+                            "on-surface-variant": "#434938",
+                            "on-secondary-fixed-variant": "#781f76",
+                            "outline": "#737a66",
+                            "on-secondary-container": "#7d247a",
+                            "error": "#ba1a1a",
+                            "tertiary-fixed-dim": "#ffb786",
+                            "inverse-primary": "#a0d74d",
+                            "on-primary-fixed": "#121f00",
+                            "surface-container-lowest": "#ffffff",
+                            "secondary-fixed": "#ffd7f5",
+                            "primary": "#446900",
+                            "secondary-container": "#ff97f4",
+                            "surface-container-highest": "#e4e2e1",
+                            "surface-bright": "#fcf9f8",
+                            "primary-fixed": "#bbf466",
+                            "on-primary": "#ffffff",
+                            "surface-container": "#f0eded",
+                            "on-error": "#ffffff",
+                            "tertiary": "#954900",
+                            "on-secondary-fixed": "#380038",
+                            "surface-container-high": "#eae7e7",
+                            "on-tertiary-fixed": "#311400",
+                            "surface-variant": "#e4e2e1",
+                            "on-background": "#1b1c1c"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "xs": "4px",
+                            "margin-mobile": "16px",
+                            "sm": "12px",
+                            "base": "8px",
+                            "xxl": "48px",
+                            "md": "16px",
+                            "gutter": "16px",
+                            "margin-desktop": "64px",
+                            "lg": "24px",
+                            "xl": "32px"
+                        },
+                        "fontFamily": {
+                            "headline-xl": ["Montserrat"],
+                            "headline-md": ["Montserrat"],
+                            "button": ["Inter"],
+                            "label-caps": ["Inter"],
+                            "headline-xl-mobile": ["Montserrat"],
+                            "headline-sm": ["Montserrat"],
+                            "body-lg": ["Inter"],
+                            "headline-lg": ["Montserrat"],
+                            "body-sm": ["Inter"]
+                        },
+                        "fontSize": {
+                            "headline-xl": ["64px", { "lineHeight": "76px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-md": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+                            "button": ["18px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                            "label-caps": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "headline-xl-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                            "headline-sm": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }],
+                            "body-sm": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                        }
+                    },
+                },
+            }
+        </script>
+    </head>
+
+    <body class="bg-background text-on-surface font-body-sm">
+        <!-- TopNavBar -->
+        <header class="bg-surface dark:bg-surface shadow-sm docked full-width top-0 z-50 sticky">
+            <nav class="flex justify-between items-center px-margin-desktop w-full max-w-[1280px] mx-auto h-20">
+                <div class="flex items-center gap-base">
+
+                    <a href="./index.html" class="flex items-center h-10">
+                        <img src="./images/green-bus.png" alt="Karachi Breeze Logo" class="h-10 w-auto object-contain">
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center gap-xl">
+                    <a class="text-button font-button text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 active:scale-95 duration-150 ease-in-out"
+                        href="./index.html">Home</a>
+                    <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                        href="./about.html">About</a>
+                    <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                        href="./service.html">Services</a>
+                    <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                        href="./project.html">Projects</a>
+                    <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                        href="./recharge/recharge.html">Recharge</a>
+                    <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                        href="./contact.html">Contact</a>
+                </div>
+                <button
+                    class="bg-primary text-on-primary px-lg py-sm rounded-xl font-button text-button hover:bg-surface-tint active:scale-95 transition-all duration-150">Plan
+                    Journey</button>
+                </div>
+                <button class="md:hidden p-2 text-on-surface active:scale-95 transition-transform">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="relative min-h-[870px] flex items-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img class="w-full h-full object-cover"
+                        data-alt="A massive, sleek lime-green articulated bus pulling into a high-tech, glass-walled Karachi Green Line station during a bright, sunny day. The modern architectural curves of the station reflect the vibrant green and white color palette of the transit system. High-key lighting highlights the polished chrome and glass surfaces, creating a professional and efficient atmosphere for city commuters."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-TbnrXDWXnAoFmBRJ7pdYW0dQq9rK_97SOVK213D4eeMFnWlT6ic54lDlDQycMjOorNoSudxVeQ2-wT4Adyzuf8Ug2p8GVEYqjURwqJRQgdhx4QEknSuc07tnxbwkWA9vF6R8uGbRoYZ_HBCnC_FGWpATqDeVjOPyBJO5tARsCq28WXbUoGzcffl9-3ECA6v3AxWBHGXLzjgFsE_iK3UYfIEiO6bxi-ArsFSYeSUEx5LPAqrUYxvLn4w4nAQSh_YZ8ymXZ9CM8U8">
+                    <div class="absolute inset-0 bg-gradient-to-r from-on-surface/80 via-on-surface/40 to-transparent">
+                    </div>
+                </div>
+                <div class="relative z-10 px-margin-desktop w-full max-w-[1280px] mx-auto py-xxl">
+                    <div class="max-w-2xl">
+                        <h1 class="text-headline-xl-mobile md:text-headline-xl font-headline-xl text-white mb-md">
+                            Karachi's Modern Way to Move</h1>
+                        <p class="text-body-lg font-body-lg text-surface-container-highest mb-xl opacity-90">
+                            Experience the gold standard of public transport. Efficient, safe, and eco-friendly commutes
+                            powered by Karachi's premier Green Line hybrid fleet.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-md">
+                            <button
+                                class="bg-primary-container text-on-primary-container font-button px-xl py-md rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-base active:scale-95">
+                                <span class="material-symbols-outlined">directions_bus</span>
+                                Plan Your Journey
+                            </button>
+                            <button
+                                class="bg-secondary text-on-secondary font-button px-xl py-md rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-base active:scale-95">
+                                <span class="material-symbols-outlined">contactless</span>
+                                Get Smart Card
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Floating Quick Route Widget (Bento Style) -->
+                <div class="hidden lg:block absolute right-margin-desktop bottom-12 w-[400px]">
+                    <div class="glass-card rounded-xl p-xl shadow-2xl border border-white/20">
+                        <div class="flex items-center gap-base mb-lg">
+                            <span class="material-symbols-outlined text-primary">route</span>
+                            <h3 class="text-headline-sm font-headline-sm text-on-surface">Quick Route Info</h3>
+                        </div>
+                        <div class="space-y-md">
+                            <div class="relative">
+                                <label class="text-label-caps font-label-caps text-on-surface-variant mb-xs block">From
+                                    Station</label>
+                                <select
+                                    class="w-full bg-surface-container-lowest border-outline-variant rounded-lg p-sm text-on-surface focus:ring-primary focus:border-primary">
+                                    <option>Para (Guru Mandir) Station</option>
+                                    <option>Lasbela Chowk Station</option>
+                                    <option>Sanitary Market (Gulbahar) Station</option>
+                                    <option>Nazimabad No.1 Station</option>
+                                    <option>Enquiry Office Station</option>
+                                    <option>Annu Bhai Park Station</option>
+                                    <option>Board Office Station (to Orange Line)</option>
+                                    <option>Hyderi Station</option>
+                                    <option>Five Star Chowrangi Station</option>
+                                    <option>Jummah Bazaar (Bayani Center) Station</option>
+                                    <option>Erum Shopping Mall (Shadman No.2) Station</option>
+                                    <option>Nagan Chowrangi Station</option>
+                                    <option>U.P. More Station</option>
+                                    <option>Road 4200 (Saleem Centre) Station</option>
+                                    <option>Power House Chowrangi Station</option>
+                                    <option>Road 2400 (Aisha Complex) Station</option>
+                                    <option>2 Minute Chowrangi Station</option>
+                                    <option>Surjani Chowrangi (4K) Station</option>
+                                    <option>Karimi Chowrangi Station</option>
+                                    <option>KDA Flats Station</option>
+                                    <option>Abdullah Chowk Station</option>
+                                </select>
+                            </div>
+                            <div class="flex justify-center -my-base">
+                                <span
+                                    class="material-symbols-outlined text-primary-fixed-dim bg-white rounded-full p-xs shadow-sm z-10">swap_vert</span>
+                            </div>
+                            <div class="relative">
+                                <label class="text-label-caps font-label-caps text-on-surface-variant mb-xs block">To
+                                    Station</label>
+                                <select
+                                    class="w-full bg-surface-container-lowest border-outline-variant rounded-lg p-sm text-on-surface focus:ring-primary focus:border-primary">
+                                    <option>Para (Guru Mandir) Station</option>
+                                    <option>Lasbela Chowk Station</option>
+                                    <option>Sanitary Market (Gulbahar) Station</option>
+                                    <option>Nazimabad No.1 Station</option>
+                                    <option>Enquiry Office Station</option>
+                                    <option>Annu Bhai Park Station</option>
+                                    <option>Board Office Station (to Orange Line)</option>
+                                    <option>Hyderi Station</option>
+                                    <option>Five Star Chowrangi Station</option>
+                                    <option>Jummah Bazaar (Bayani Center) Station</option>
+                                    <option>Erum Shopping Mall (Shadman No.2) Station</option>
+                                    <option>Nagan Chowrangi Station</option>
+                                    <option>U.P. More Station</option>
+                                    <option>Road 4200 (Saleem Centre) Station</option>
+                                    <option>Power House Chowrangi Station</option>
+                                    <option>Road 2400 (Aisha Complex) Station</option>
+                                    <option>2 Minute Chowrangi Station</option>
+                                    <option>Surjani Chowrangi (4K) Station</option>
+                                    <option>Karimi Chowrangi Station</option>
+                                    <option>KDA Flats Station</option>
+                                    <option>Abdullah Chowk Station</option>
+                                </select>
+                            </div>
+                            <div
+                                class="bg-primary-container/20 rounded-lg p-md mt-lg border border-primary-container/30">
+                                <div class="flex justify-between items-center mb-xs">
+                                    <span class="text-label-caps font-label-caps text-primary">Next Bus</span>
+                                    <span class="text-body-sm font-bold text-on-primary-container">4 Mins</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-label-caps font-label-caps text-primary">Standard Fare</span>
+                                    <span class="text-body-sm font-bold text-on-primary-container">PKR 55</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Stats Bar -->
+            <section class="bg-inverse-surface py-xl">
+                <div class="px-margin-desktop w-full max-w-[1280px] mx-auto flex flex-wrap justify-between gap-xl">
+                    <div class="flex flex-col items-center md:items-start">
+                        <span class="text-headline-sm font-headline-sm text-primary-fixed-dim">150,000+</span>
+                        <span class="text-label-caps font-label-caps text-surface-container-highest">Daily Riders</span>
+                    </div>
+                    <div class="w-px bg-outline h-12 hidden md:block opacity-30"></div>
+                    <div class="flex flex-col items-center md:items-start">
+                        <span class="text-headline-sm font-headline-sm text-primary-fixed-dim">22</span>
+                        <span class="text-label-caps font-label-caps text-surface-container-highest">Modern
+                            Stations</span>
+                    </div>
+                    <div class="w-px bg-outline h-12 hidden md:block opacity-30"></div>
+                    <div class="flex flex-col items-center md:items-start">
+                        <span class="text-headline-sm font-headline-sm text-primary-fixed-dim">80</span>
+                        <span class="text-label-caps font-label-caps text-surface-container-highest">Hybrid Buses</span>
+                    </div>
+                    <div class="w-px bg-outline h-12 hidden md:block opacity-30"></div>
+                    <div class="flex flex-col items-center md:items-start">
+                        <span class="text-headline-sm font-headline-sm text-primary-fixed-dim">98%</span>
+                        <span class="text-label-caps font-label-caps text-surface-container-highest">On-Time
+                            Arrival</span>
+                    </div>
+                </div>
+            </section>
+            <!-- Why Choose Us -->
+            <section class="py-xxl bg-surface">
+                <div class="px-margin-desktop w-full max-w-[1280px] mx-auto">
+                    <div class="text-center mb-xxl">
+                        <span class="text-label-caps font-label-caps text-primary mb-base block">Efficiency
+                            Redefined</span>
+                        <h2 class="text-headline-md font-headline-md text-on-surface">Why Choose Karachi Breeze?</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+                        <div
+                            class="bg-surface-container-lowest p-xl rounded-xl shadow-sm border border-outline-variant hover:-translate-y-2 transition-transform duration-300">
+                            <div
+                                class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center mb-lg">
+                                <span class="material-symbols-outlined text-primary text-4xl">eco</span>
+                            </div>
+                            <h4 class="text-headline-sm font-headline-sm mb-md">Hybrid Fleet</h4>
+                            <p class="text-on-surface-variant">Our fleet runs on modern hybrid technology, significantly
+                                reducing Karachi's carbon footprint and providing a cleaner commute.</p>
+                        </div>
+                        <div
+                            class="bg-surface-container-lowest p-xl rounded-xl shadow-sm border border-outline-variant hover:-translate-y-2 transition-transform duration-300">
+                            <div
+                                class="w-16 h-16 rounded-full bg-secondary-container/20 flex items-center justify-center mb-lg">
+                                <span class="material-symbols-outlined text-secondary text-4xl">payments</span>
+                            </div>
+                            <h4 class="text-headline-sm font-headline-sm mb-md">Affordable Commute</h4>
+                            <p class="text-on-surface-variant">Designed for the common citizen, we offer premium transit
+                                quality at highly competitive, subsidized ticket prices.</p>
+                        </div>
+                        <div
+                            class="bg-surface-container-lowest p-xl rounded-xl shadow-sm border border-outline-variant hover:-translate-y-2 transition-transform duration-300">
+                            <div
+                                class="w-16 h-16 rounded-full bg-tertiary-container/20 flex items-center justify-center mb-lg">
+                                <span class="material-symbols-outlined text-tertiary text-4xl">security</span>
+                            </div>
+                            <h4 class="text-headline-sm font-headline-sm mb-md">CCTV Secured</h4>
+                            <p class="text-on-surface-variant">Safety is our priority. Every bus and station is
+                                monitored 24/7 via a central command center for your peace of mind.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Safety Highlight Section (Asymmetric) -->
+            <section class="py-xxl overflow-hidden">
+                <div class="px-margin-desktop w-full max-w-[1280px] mx-auto">
+                    <div class="flex flex-col lg:flex-row items-center gap-xxl">
+                        <div class="w-full lg:w-1/2 relative">
+                            <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                                <img class="w-full aspect-video object-cover"
+                                    data-alt="A focused high-definition view of the dedicated women's compartment inside a modern Karachi Green Line bus. The interior is brightly lit with a clean, white and lime-green aesthetic. Security cameras are visible on the ceiling, emphasizing a safe environment. A diverse group of professional women are seen seated comfortably in the spacious, air-conditioned cabin."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGKe0uahyI4kxqxfHhElUqlTkeXET7HK5tZQhdMiUmP6DM2Fd7LRnjiVsk4PDecfWHFwYe8BAlho-_MvESHDg7qA6WBKcBzkGngYbhWPj6VD3waZFlgj4OwjgvUBrVgta5AIEmj4v1mrOmcY3uyiKpadjgqtW96JFuPZAK3UD98-O74ThaY0BD7eRrv2Ob1nREMRvxrw6ytyZBOQa0xzKgYgxRSDxHdV2Lt3FXZaXZMVkjYlBUfWdNBgcrVklRdJ1I0kToPD0a8Xg">
+                                <div
+                                    class="absolute top-4 right-4 bg-error text-white px-md py-xs rounded-full flex items-center gap-xs text-label-caps">
+                                    <span class="material-symbols-outlined text-sm">videocam</span> Live Monitoring
+                                </div>
+                            </div>
+                            <!-- Decorative background element -->
+                            <div
+                                class="absolute -bottom-10 -left-10 w-64 h-64 bg-primary-container rounded-full blur-3xl opacity-20 -z-10">
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-1/2">
+                            <span class="text-label-caps font-label-caps text-secondary mb-base block">Safety
+                                First</span>
+                            <h2 class="text-headline-lg font-headline-lg text-on-surface mb-lg">Dedicated Spaces, Total
+                                Security</h2>
+                            <p class="text-body-lg font-body-lg text-on-surface-variant mb-xl">
+                                Karachi Breeze takes the safety of every commuter seriously. We offer dedicated
+                                compartments for women and families, ensuring a comfortable journey for everyone.
+                            </p>
+                            <ul class="space-y-md">
+                                <li class="flex items-start gap-md">
+                                    <div
+                                        class="bg-primary text-on-primary rounded-full p-1 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-sm">check</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-bold block">Reserved Compartments</span>
+                                        <span class="text-on-surface-variant">Exclusive areas for women and persons with
+                                            disabilities.</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-md">
+                                    <div
+                                        class="bg-primary text-on-primary rounded-full p-1 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-sm">check</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-bold block">Centralized Surveillance</span>
+                                        <span class="text-on-surface-variant">Real-time CCTV tracking across all 22
+                                            stations.</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Testimonials (Bento Grid Style) -->
+            <section class="py-xxl bg-surface-container-low">
+                <div class="px-margin-desktop w-full max-w-[1280px] mx-auto">
+                    <div class="mb-xl">
+                        <h2 class="text-headline-md font-headline-md text-on-surface">Voices of Our Commuters</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+                        <div
+                            class="col-span-1 md:col-span-2 bg-white p-xl rounded-2xl shadow-sm flex flex-col justify-between">
+                            <p class="text-body-lg font-body-lg italic text-on-surface mb-xl">"As a student, the Green
+                                Line has changed my life. I used to spend 2 hours in traffic, now I reach my university
+                                in 45 minutes flat. The air conditioning and security are just the cherry on top!"</p>
+                            <div class="flex items-center gap-md">
+                                <img class="w-12 h-12 rounded-full object-cover"
+                                    data-alt="A portrait of a young Pakistani female student wearing a modern mustard-yellow hijab, smiling confidently in an urban outdoor setting. The lighting is soft and golden, highlighting her friendly expression. The background is slightly blurred, suggesting a modern city transit station."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuApY1edjkPy__9TlbmQHRWMU5Ytypt-LNscGCrrsCgOhdAhfBxSUsSbjMesal-PANNYksNwVtDAxBtnwOnq6_kWFg_XKEZv0YjCka71ZMrW1jzDj2O4CA51vZfnyRg-ApGT6E7ga2FTNF76tjDuRgwqCQ44_jMzLqcl_hyPphbPtrfbQuttJsMUs1gT_5oTfh-iXM_NjvOm7HjSHMq7j0D8v9IXxgysFWUROjip-Y3-hALGki1sWfmobtvKDjmGtH7vHqk_7N1uq8I">
+                                <div>
+                                    <h5 class="font-bold">Sara Ahmed</h5>
+                                    <span class="text-label-caps font-label-caps text-on-surface-variant">University
+                                        Student</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-primary text-on-primary p-xl rounded-2xl shadow-lg flex flex-col">
+                            <span class="material-symbols-outlined text-4xl mb-lg"
+                                style="font-variation-settings: 'FILL' 1;">format_quote</span>
+                            <p class="text-body-sm mb-lg">"Reliable and punctual. I can finally plan my meetings around
+                                the bus schedule. Best transit system in the city!"</p>
+                            <div class="mt-auto flex items-center gap-md">
+                                <img class="w-12 h-12 rounded-full object-cover"
+                                    data-alt="A professional middle-aged man in a sharp charcoal suit looking towards the horizon with a subtle smile. The lighting is crisp and natural, set in a modern business district in Karachi with clean glass architecture behind him."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6PyO3k9yYXSvZzH4K04q0q_V1tj_fTV7-6-uEmaR-BJna1xbECkAX315UbZz9zrCTJR1y7YIQ6esvjuiMxX6X6iC-Adnu8F9hr_hGH2CS1oMRb4sAtESHmHPpog4hzGhedXvtdjuY42leD-jxV3Fe2pGwWLNdAat1lXTb8CAu7NCr35Ec7bQ-YJgvKOMD7BUVB-xx3vM8DdkyhqrT-w67mNOPs7-mFtoHGd3InPR41oKjKZg5fW4IwxAz5cqNeU_5wDiHtRr_2qA">
+                                <div>
+                                    <h5 class="font-bold">Kamran Khan</h5>
+                                    <span class="text-label-caps font-label-caps text-primary-fixed">Banker</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Final CTA Section -->
+            <section class="py-xxl px-margin-desktop">
+                <div
+                    class="max-w-[1280px] mx-auto breeze-gradient rounded-3xl p-xxl text-center relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-headline-xl-mobile md:text-headline-lg font-headline-lg text-white mb-md">Your
+                            City, Your Breeze.</h2>
+                        <p class="text-body-lg font-body-lg text-white/90 mb-xl max-w-2xl mx-auto">
+                            Join over 150,000 citizens choosing a smarter, greener commute every single day. Start your
+                            journey today.
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-md">
+                            <button
+                                class="bg-white text-primary font-button px-xl py-md rounded-xl hover:bg-surface-bright transition-all active:scale-95 shadow-lg">
+                                Get Your Card Now
+                            </button>
+                            <button
+                                class="bg-transparent border-2 border-white text-white font-button px-xl py-md rounded-xl hover:bg-white/10 transition-all active:scale-95">
+                                View Bus Schedule
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Abstract patterns -->
+                    <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+                    <div class="absolute -left-20 -top-20 w-80 h-80 bg-black/10 rounded-full blur-3xl"></div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer
+            class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-lg px-margin-desktop py-xxl w-full max-w-[1280px] mx-auto">
+                <div class="flex flex-col gap-md">
+                    <span
+                        class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed-dim">Karachi
+                        Breeze</span>
+                    <p class="text-on-surface-variant text-body-sm font-body-sm">
+                        Modernizing Karachi's transport landscape with sustainability and safety at the core of every
+                        route.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-sm">
+                    <h6 class="text-label-caps font-label-caps text-primary dark:text-primary-fixed-dim font-bold">Quick
+                        Links</h6>
+                    <a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim underline decoration-2 underline-offset-4 transition-all duration-200"
+                        href="#">About Green Line</a>
+                    <a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim underline decoration-2 underline-offset-4 transition-all duration-200"
+                        href="#">Routes &amp; Stations</a>
+                    <a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim underline decoration-2 underline-offset-4 transition-all duration-200"
+                        href="#">Breeze Smart Card</a>
+                </div>
+                <div class="flex flex-col gap-sm">
+                    <h6 class="text-label-caps font-label-caps text-primary dark:text-primary-fixed-dim font-bold">
+                        Contact Info</h6>
+                    <p class="text-on-surface-variant text-body-sm">Central Control Room, Numaish, Karachi</p>
+                    <p class="text-on-surface-variant text-body-sm">Helpline: 111-BREEZE (273393)</p>
+                    <p class="text-on-surface-variant text-body-sm">info@karachibreeze.pk</p>
+                </div>
+                <div class="flex flex-col gap-sm">
+                    <h6 class="text-label-caps font-label-caps text-primary dark:text-primary-fixed-dim font-bold">
+                        Social Media</h6>
+                    <div class="flex gap-md">
+
+
+
+
+
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="px-margin-desktop py-lg border-t border-outline-variant/30 text-center">
+                <p class="text-label-caps font-label-caps text-on-surface-variant">© 2027 Karachi Breeze Green Line. All
+                    Rights Reserved.</p>
+            </div>
+        </footer>
+        <script src="js/script.js">
+
+        </script>
+
+
+
+
+    </body>
+
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Karachi Breeze | My Dashboard</title>
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap"
+            rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet" />
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                vertical-align: middle;
+            }
+
+            body {
+                font-family: 'Hanken Grotesk', sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            .bento-grid {
+                display: grid;
+                grid-template-columns: repeat(12, 1fr);
+                gap: 16px;
+            }
+
+            .glass-card {
+                background: rgba(255, 252, 251, 0.8);
+                backdrop-filter: blur(8px);
+                border: 1px solid rgba(224, 224, 224, 0.5);
+            }
+        </style>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "inverse-on-surface": "#f3f0ef",
+                            "tertiary-fixed-dim": "#ffb786",
+                            "tertiary": "#954900",
+                            "primary-fixed-dim": "#a0d74d",
+                            "outline": "#737a66",
+                            "on-secondary": "#ffffff",
+                            "on-tertiary-fixed": "#311400",
+                            "on-primary-fixed-variant": "#324f00",
+                            "secondary-fixed": "#ffd7f5",
+                            "on-error-container": "#93000a",
+                            "primary": "#446900",
+                            "surface-container-highest": "#e4e2e1",
+                            "outline-variant": "#c3c9b3",
+                            "on-secondary-fixed-variant": "#781f76",
+                            "surface-container-high": "#eae8e7",
+                            "inverse-primary": "#a0d74d",
+                            "on-primary": "#ffffff",
+                            "on-surface-variant": "#434938",
+                            "background": "#fcf9f8",
+                            "error-container": "#ffdad6",
+                            "tertiary-fixed": "#ffdcc6",
+                            "on-background": "#1b1c1b",
+                            "error": "#ba1a1a",
+                            "surface-tint": "#446900",
+                            "on-surface": "#1b1c1b",
+                            "on-tertiary-container": "#884200",
+                            "on-tertiary": "#ffffff",
+                            "surface-container-low": "#f6f3f2",
+                            "secondary-fixed-dim": "#ffaaf4",
+                            "surface-container": "#f0edec",
+                            "surface-bright": "#fcf9f8",
+                            "on-error": "#ffffff",
+                            "secondary": "#943a8f",
+                            "surface-container-lowest": "#ffffff",
+                            "secondary-container": "#ff97f4",
+                            "on-primary-container": "#3e5f00",
+                            "surface": "#fcf9f8",
+                            "primary-container": "#a5dc51",
+                            "primary-fixed": "#bbf466",
+                            "inverse-surface": "#303030",
+                            "on-tertiary-fixed-variant": "#723600",
+                            "on-secondary-fixed": "#380038",
+                            "surface-variant": "#e4e2e1",
+                            "on-secondary-container": "#7d247a",
+                            "surface-dim": "#dcd9d9",
+                            "tertiary-container": "#ffbd91",
+                            "on-primary-fixed": "#121f00"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "3xl": "64px",
+                            "unit": "8px",
+                            "sm": "8px",
+                            "gutter": "16px",
+                            "2xl": "48px",
+                            "xs": "4px",
+                            "lg": "24px",
+                            "md": "16px",
+                            "xl": "32px"
+                        },
+                        "fontFamily": {
+                            "headline-md": ["Hanken Grotesk"],
+                            "headline-lg": ["Hanken Grotesk"],
+                            "label-md": ["Hanken Grotesk"],
+                            "display-lg": ["Hanken Grotesk"],
+                            "label-sm": ["Hanken Grotesk"],
+                            "body-lg": ["Hanken Grotesk"],
+                            "body-md": ["Hanken Grotesk"],
+                            "title-lg": ["Hanken Grotesk"]
+                        },
+                        "fontSize": {
+                            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                        }
+                    },
+                },
+            }
+        </script>
+    </head>
+
+    <body class="bg-background text-on-surface">
+        <!-- TopNavBar -->
+        <header
+            class="fixed top-0 left-0 w-full z-50 bg-surface dark:bg-on-background shadow-sm h-20 flex justify-between items-center px-gutter md:px-xl">
+            <div class="flex items-center gap-xl max-w-7xl mx-auto w-full">
+                <div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+                    Karachi Breeze
+                </div>
+                <nav class="hidden md:flex gap-lg items-center">
+                    <a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 font-label-md text-label-md transition-colors hover:text-primary"
+                        href="../index.html">Home</a>
+                    <a class="text-on-surface-variant dark:text-outline-variant font-medium font-label-md text-label-md hover:text-primary transition-colors"
+                        href="../about.html">About Us</a>
+                    <a class="text-on-surface-variant dark:text-outline-variant font-medium font-label-md text-label-md hover:text-primary transition-colors"
+                        href="../service.html">Services</a>
+                    <a class="text-on-surface-variant dark:text-outline-variant font-medium font-label-md text-label-md hover:text-primary transition-colors"
+                        href="./contact_suppoart_karachi_breeze.html">Contact</a>
+                </nav>
+                <div class="ml-auto flex items-center gap-md">
+                    <button
+                        class="p-unit rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button
+                        class="p-unit rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content Area -->
+        <main class="pt-24 pb-xl px-gutter md:px-xl max-w-7xl mx-auto min-h-screen">
+            <!-- Welcome Section -->
+            <section class="mb-xl">
+                <h1 class="text-headline-lg font-headline-lg text-on-surface mb-xs">Welcome back, Ahmed</h1>
+                <p class="text-body-md font-body-md text-on-surface-variant">Here’s what’s happening with your Breeze
+                    account today.</p>
+            </section>
+            <div class="flex flex-col lg:flex-row gap-lg">
+                <!-- Dashboard Canvas -->
+                <div class="flex-1 space-y-lg">
+                    <!-- Summary Bento Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                        <!-- Current Balance Card -->
+                        <div
+                            class="glass-card p-xl rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between min-h-[160px] relative overflow-hidden group">
+                            <div class="z-10">
+                                <p class="text-label-md font-label-md text-on-surface-variant mb-unit">Current Balance
+                                </p>
+                                <h2 class="text-display-lg font-display-lg text-primary">PKR 1,240</h2>
+                            </div>
+                            <div class="z-10 flex items-center gap-xs text-primary font-label-md text-label-md">
+                                <span class="material-symbols-outlined text-[18px]">bolt</span>
+                                <span>Ready for next 8 trips</span>
+                            </div>
+                            <div
+                                class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                                <span class="material-symbols-outlined text-[120px]"
+                                    style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+                            </div>
+                        </div>
+                        <!-- Last Recharge Card -->
+                        <div
+                            class="glass-card p-xl rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between min-h-[160px]">
+                            <div>
+                                <p class="text-label-md font-label-md text-on-surface-variant mb-unit">Last Recharge</p>
+                                <h2 class="text-headline-md font-headline-md text-on-surface">PKR 500</h2>
+                            </div>
+                            <div class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+                                <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                                <span>Yesterday, 4:32 PM</span>
+                            </div>
+                        </div>
+                        <!-- Active Card Status -->
+                        <div
+                            class="glass-card p-xl rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between min-h-[160px]">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-label-md font-label-md text-on-surface-variant mb-unit">Active Card
+                                    </p>
+                                    <h2 class="text-headline-md font-headline-md text-on-surface">**** 8842</h2>
+                                </div>
+                                <span
+                                    class="bg-primary-container text-on-primary-container px-sm py-xs rounded-full text-label-sm font-label-sm">ACTIVE</span>
+                            </div>
+                            <div class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+                                <span class="material-symbols-outlined text-[16px]">credit_card</span>
+                                <span>Red Line Pass</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Transaction History Table -->
+                    <div class="glass-card rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+                        <div class="p-lg border-b border-outline-variant flex justify-between items-center">
+                            <h3 class="text-title-lg font-title-lg text-on-surface">Recent Transactions</h3>
+                            <button
+                                class="text-secondary font-label-md text-label-md flex items-center gap-xs hover:underline transition-all">
+                                View All <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead
+                                    class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+                                    <tr>
+                                        <th class="px-lg py-md font-semibold">Date</th>
+                                        <th class="px-lg py-md font-semibold">Transaction ID</th>
+                                        <th class="px-lg py-md font-semibold">Method</th>
+                                        <th class="px-lg py-md font-semibold text-right">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-outline-variant">
+                                    <tr class="hover:bg-surface-container-lowest transition-colors">
+                                        <td class="px-lg py-md text-body-md font-body-md text-on-surface">Oct 24, 2023
+                                        </td>
+                                        <td
+                                            class="px-lg py-md text-body-md font-body-md text-on-surface-variant font-mono">
+                                            TXN-00982734</td>
+                                        <td class="px-lg py-md">
+                                            <div class="flex items-center gap-sm">
+                                                <div
+                                                    class="w-8 h-8 rounded bg-secondary-container/20 flex items-center justify-center">
+                                                    <span
+                                                        class="material-symbols-outlined text-secondary text-[20px]">payments</span>
+                                                </div>
+                                                <span class="text-body-md font-body-md text-on-surface">Easypaisa</span>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-lg py-md text-body-md font-body-md text-on-surface font-bold text-right">
+                                            PKR 500</td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-container-lowest transition-colors">
+                                        <td class="px-lg py-md text-body-md font-body-md text-on-surface">Oct 22, 2023
+                                        </td>
+                                        <td
+                                            class="px-lg py-md text-body-md font-body-md text-on-surface-variant font-mono">
+                                            TXN-00982721</td>
+                                        <td class="px-lg py-md">
+                                            <div class="flex items-center gap-sm">
+                                                <div
+                                                    class="w-8 h-8 rounded bg-primary-container/20 flex items-center justify-center">
+                                                    <span
+                                                        class="material-symbols-outlined text-primary text-[20px]">credit_card</span>
+                                                </div>
+                                                <span class="text-body-md font-body-md text-on-surface">Visa
+                                                    Debit</span>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-lg py-md text-body-md font-body-md text-on-surface font-bold text-right">
+                                            PKR 1,000</td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-container-lowest transition-colors">
+                                        <td class="px-lg py-md text-body-md font-body-md text-on-surface">Oct 18, 2023
+                                        </td>
+                                        <td
+                                            class="px-lg py-md text-body-md font-body-md text-on-surface-variant font-mono">
+                                            TXN-00982705</td>
+                                        <td class="px-lg py-md">
+                                            <div class="flex items-center gap-sm">
+                                                <div
+                                                    class="w-8 h-8 rounded bg-secondary-container/20 flex items-center justify-center">
+                                                    <span
+                                                        class="material-symbols-outlined text-secondary text-[20px]">account_balance</span>
+                                                </div>
+                                                <span class="text-body-md font-body-md text-on-surface">JazzCash</span>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-lg py-md text-body-md font-body-md text-on-surface font-bold text-right">
+                                            PKR 200</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- Sidebar Quick Actions -->
+                <aside class="w-full lg:w-80 flex flex-col gap-lg">
+                    <!-- Quick Actions Card -->
+                    <div class="glass-card p-xl rounded-xl shadow-sm border border-outline-variant">
+                        <h3 class="text-title-lg font-title-lg text-on-surface mb-lg">Quick Actions</h3>
+                        <div class="space-y-md">
+                            <button onClick="window.location.href='card_details_karachi_breeze.html'"
+                                class="w-full bg-primary text-on-primary py-md px-lg rounded-xl flex items-center justify-center gap-sm hover:opacity-90 transition-opacity font-label-md text-label-md">
+                                <span class="material-symbols-outlined">add_card</span>
+                                Recharge Again
+                            </button>
+                            <button
+                                class="w-full border-2 border-secondary text-secondary py-md px-lg rounded-xl flex items-center justify-center gap-sm hover:bg-secondary-container/10 transition-colors font-label-md text-label-md">
+                                <span class="material-symbols-outlined">download</span>
+                                Download Statement
+                            </button>
+                            <button
+                                class="w-full bg-surface-container-high text-on-surface-variant py-md px-lg rounded-xl flex items-center justify-center gap-sm hover:bg-surface-container-highest transition-colors font-label-md text-label-md">
+                                <span class="material-symbols-outlined">settings</span>
+                                Manage Cards
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Live Map/Promo Section -->
+                    <div class="relative h-64 w-full rounded-xl overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent z-10"></div>
+                        <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="A wide-angle professional photograph of a modern green transit bus moving through a busy, clean Karachi street during a golden hour sunset. The lighting is warm and cinematic, highlighting the sleek design of the public transportation vehicle against a backdrop of urban infrastructure. The overall vibe is one of efficiency, reliability, and modern urban progress within a smart city context."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9oR6-qA3erbkRQy9_i-FJbZ-YB_RRMYWgzJhCF6kMtK55uImCSDKVBO4SUck_pP1M1WH4B3xFcU0UdANxb-G2vyJra3ESvSC3Gs7pAwPfNf8ARcpTObyiQ72_qFDBKjPBZzaq7XuPFVfnk9_aTv4YYKCt62f6nQhHz0Y-DfmV5JmecfprXe_8W5si0DxYgTUpNKm1rZix516jfTeI8WKfpt9k-1t4H-JRbvZeHD3xBJpJ8nMwVBG7BYfohQh0O7GQuTbKRQkgjWuA" />
+                        <div class="absolute bottom-0 left-0 p-lg z-20">
+                            <p class="text-white font-headline-md text-headline-md mb-unit">Track Your Bus</p>
+                            <button
+                                class="bg-white/20 backdrop-blur-md text-white text-label-sm font-label-sm px-md py-xs rounded-full border border-white/30 hover:bg-white/40 transition-colors">
+                                Open Transit Map
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Support Ticket Shortcut -->
+                    <div class="bg-tertiary-container/30 border border-tertiary-container p-lg rounded-xl">
+                        <div class="flex items-start gap-md">
+                            <span class="material-symbols-outlined text-tertiary">support_agent</span>
+                            <div>
+                                <h4 class="text-body-md font-bold text-on-tertiary-container">Need Help?</h4>
+                                <p class="text-label-sm font-label-sm text-on-tertiary-container mt-xs mb-md">Our
+                                    support team is available 24/7 for transit inquiries.</p>
+                                <a class="text-tertiary font-bold text-label-sm underline" href="#">Contact Support</a>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+        <!-- Footer -->
+        <footer
+            class="w-full py-xl px-gutter grid grid-cols-1 md:grid-cols-2 items-center gap-md bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline max-w-7xl mx-auto">
+            <div class="space-y-sm">
+                <div class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary-fixed-dim">Karachi
+                    Breeze</div>
+                <p class="text-label-sm font-label-sm text-on-surface-variant dark:text-outline-variant">© 2024 Karachi
+                    Breeze. A Government of Sindh Smart Transit Initiative.</p>
+            </div>
+            <div class="flex flex-wrap gap-lg md:justify-end">
+                <a class="text-on-surface-variant dark:text-outline-variant text-label-sm font-label-sm hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all"
+                    href="#">Privacy Policy</a>
+                <a class="text-on-surface-variant dark:text-outline-variant text-label-sm font-label-sm hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all"
+                    href="#">Terms of Service</a>
+                <a class="text-on-surface-variant dark:text-outline-variant text-label-sm font-label-sm hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all"
+                    href="#">FAQ</a>
+                <a class="text-on-surface-variant dark:text-outline-variant text-label-sm font-label-sm hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all"
+                    href="#">Support</a>
+            </div>
+        </footer>
+        <!-- FAB for quick recharge (Mobile only) -->
+        <button
+            class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center z-40 active:scale-95 transition-transform">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">add</span>
+        </button>
+        <script>
+            // Micro-interaction for balance hover effect
+            const balanceCard = document.querySelector('.glass-card h2.text-display-lg');
+            if (balanceCard) {
+                balanceCard.addEventListener('mouseover', () => {
+                    balanceCard.classList.add('translate-x-1');
+                });
+                balanceCard.addEventListener('mouseout', () => {
+                    balanceCard.classList.remove('translate-x-1');
+                });
+            }
+        </script>
+    </body>
+
+</html>

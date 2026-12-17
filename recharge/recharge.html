@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Karachi Breeze | Smart Transit Dashboard</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+        <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap"
+            rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet" />
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                vertical-align: middle;
+            }
+
+            .glass-card {
+                background: rgba(255, 255, 255, 0.8);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+            }
+
+            .bento-grid {
+                display: grid;
+                grid-template-columns: repeat(12, 1fr);
+                gap: 16px;
+            }
+
+            @media (max-width: 768px) {
+                .bento-grid {
+                    grid-template-columns: repeat(4, 1fr);
+                }
+            }
+        </style>
+
+
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "inverse-on-surface": "#f3f0ef",
+                            "tertiary-fixed-dim": "#ffb786",
+                            "tertiary": "#954900",
+                            "primary-fixed-dim": "#a0d74d",
+                            "outline": "#737a66",
+                            "on-secondary": "#ffffff",
+                            "on-tertiary-fixed": "#311400",
+                            "on-primary-fixed-variant": "#324f00",
+                            "secondary-fixed": "#ffd7f5",
+                            "on-error-container": "#93000a",
+                            "primary": "#446900",
+                            "surface-container-highest": "#e4e2e1",
+                            "outline-variant": "#c3c9b3",
+                            "on-secondary-fixed-variant": "#781f76",
+                            "surface-container-high": "#eae8e7",
+                            "inverse-primary": "#a0d74d",
+                            "on-primary": "#ffffff",
+                            "on-surface-variant": "#434938",
+                            "background": "#fcf9f8",
+                            "error-container": "#ffdad6",
+                            "tertiary-fixed": "#ffdcc6",
+                            "on-background": "#1b1c1b",
+                            "error": "#ba1a1a",
+                            "surface-tint": "#446900",
+                            "on-surface": "#1b1c1b",
+                            "on-tertiary-container": "#884200",
+                            "on-tertiary": "#ffffff",
+                            "surface-container-low": "#f6f3f2",
+                            "secondary-fixed-dim": "#ffaaf4",
+                            "surface-container": "#f0edec",
+                            "surface-bright": "#fcf9f8",
+                            "on-error": "#ffffff",
+                            "secondary": "#943a8f",
+                            "surface-container-lowest": "#ffffff",
+                            "secondary-container": "#ff97f4",
+                            "on-primary-container": "#3e5f00",
+                            "surface": "#fcf9f8",
+                            "primary-container": "#a5dc51",
+                            "primary-fixed": "#bbf466",
+                            "inverse-surface": "#303030",
+                            "on-tertiary-fixed-variant": "#723600",
+                            "on-secondary-fixed": "#380038",
+                            "surface-variant": "#e4e2e1",
+                            "on-secondary-container": "#7d247a",
+                            "surface-dim": "#dcd9d9",
+                            "tertiary-container": "#ffbd91",
+                            "on-primary-fixed": "#121f00"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "12px",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "3xl": "64px",
+                            "unit": "8px",
+                            "sm": "8px",
+                            "gutter": "16px",
+                            "2xl": "48px",
+                            "xs": "4px",
+                            "lg": "24px",
+                            "md": "16px",
+                            "xl": "32px"
+                        },
+                        "fontFamily": {
+                            "headline-md": ["Hanken Grotesk"],
+                            "headline-lg": ["Hanken Grotesk"],
+                            "label-md": ["Hanken Grotesk"],
+                            "display-lg": ["Hanken Grotesk"],
+                            "label-sm": ["Hanken Grotesk"],
+                            "body-lg": ["Hanken Grotesk"],
+                            "body-md": ["Hanken Grotesk"],
+                            "title-lg": ["Hanken Grotesk"]
+                        },
+                        "fontSize": {
+                            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                        }
+                    }
+                }
+            }
+        </script>
+
+
+
+    </head>
+
+    <!-- <body class="bg-background text-on-surface font-body-md overflow-x-hidden"> -->
+
+    <body class="bg-background text-on-surface font-body-sm">
+        <!-- TopNavBar -->
+        <!-- <header class="fixed top-0 left-0 w-full z-50 bg-surface shadow-sm h-20 transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-gutter h-full flex justify-between items-center">
+                <div class="text-headline-md font-headline-md font-bold text-primary">
+                    Karachi Breeze
+                </div>
+                <nav class="hidden md:flex gap-xl items-center">
+                    <a class="text-primary border-b-2 border-primary pb-1 font-label-md transition-colors hover:text-primary"
+                        href="#">Home</a>
+                    <a class="text-on-surface-variant font-medium font-label-md transition-colors hover:text-primary"
+                        href="#">Services</a>
+                    <a class="text-on-surface-variant font-medium font-label-md transition-colors hover:text-primary"
+                        href="#">Recharge</a>
+                    <a class="text-on-surface-variant font-medium font-label-md transition-colors hover:text-primary"
+                        href="#">Contact</a>
+                </nav>
+                <nav class="flex justify-between items-center px-margin-desktop w-full max-w-[1280px] mx-auto h-20">
+                    <div class="flex items-center gap-base">
+
+                        <a href="./index.html" class="flex items-center h-10">
+                            <img src="./images/green-bus.png" alt="Karachi Breeze Logo"
+                                class="h-10 w-auto object-contain">
+                        </a>
+                    </div>
+                    <div class="hidden md:flex items-center gap-xl">
+                        <a class="text-button font-button text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 active:scale-95 duration-150 ease-in-out"
+                            href="./index.html">Home</a>
+                        <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                            href="./about.html">About</a>
+                        <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                            href="./service.html">Services</a>
+                        <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                            href="./project.html">Projects</a>
+                        <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                            href="./recharge/recharge.html">Recharge</a>
+                        <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                            href="./contact.html">Contact</a>
+                    </div>
+                    <button
+                        class="bg-primary text-on-primary px-lg py-sm rounded-xl font-button text-button hover:bg-surface-tint active:scale-95 transition-all duration-150">Plan
+                        Journey</button>
+            </div>
+            <button class="md:hidden p-2 text-on-surface active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+
+            </nav>
+            <div class="flex items-center gap-md">
+                <button class="p-2 text-primary hover:bg-primary-container rounded-full transition-all">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                </button>
+                <button class="p-2 text-primary hover:bg-primary-container rounded-full transition-all">
+                    <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                </button>
+            </div>
+            </div>
+        </header> -->
+        <header class="bg-surface dark:bg-surface shadow-sm docked full-width top-0 z-50 sticky">
+            <nav class="flex justify-between items-center px-margin-desktop w-full max-w-[1280px] mx-auto h-20">
+                <div class="flex items-center gap-base">
+
+                    <a href="../index.html" class="flex items-center h-10">
+                        <img src="../images/green-bus.png" alt="Karachi Breeze Logo" class="h-10 w-auto object-contain">
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center gap-xl">
+                    <a class="text-button font-button text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 active:scale-95 duration-150 ease-in-out"
+                        href="../index.html">Home</a>
+                    <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                        href="../about.html">About</a>
+                    <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                        href="../service.html">Services</a>
+                    <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                        href="../project.html">Projects</a>
+                    <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                        href="../recharge/recharge.html">Recharge</a>
+                    <a class="text-button font-button text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+                        href="../contact.html">Contact</a>
+                </div>
+                <button
+                    class="bg-primary text-on-primary px-lg py-sm rounded-xl font-button text-button hover:bg-surface-tint active:scale-95 transition-all duration-150">Plan
+                    Journey</button>
+                </div>
+                <button class="md:hidden p-2 text-on-surface active:scale-95 transition-transform">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+            </nav>
+        </header>
+        <main class="pt-20">
+            <!-- Hero Section -->
+            <section class="relative min-h-[870px] flex items-center overflow-hidden">
+                <!-- Background Decoration -->
+                <div class="absolute inset-0 z-0">
+                    <div class="absolute top-0 right-0 w-1/2 h-full bg-primary-container rounded-l-[100px] opacity-10">
+                    </div>
+
+                </div>
+                <div
+                    class="container max-w-7xl mx-auto px-gutter relative z-10 grid md:grid-cols-2 gap-xl items-center">
+                    <div class="space-y-xl">
+                        <div
+                            class="inline-flex items-center px-md py-xs bg-primary-container/30 text-on-primary-container rounded-full border border-primary/20">
+                            <span class="material-symbols-outlined text-[18px] mr-2"
+                                data-icon="auto_awesome">auto_awesome</span>
+                            <span class="font-label-sm uppercase tracking-wider">Smart City Initiative</span>
+                        </div>
+                        <h1 class="text-display-lg font-display-lg text-on-background leading-tight">
+                            Recharge Your <span class="text-primary">Karachi Breeze</span> Smart Card Online
+                        </h1>
+                        <p class="text-body-lg text-on-surface-variant max-w-lg">
+                            Travel smarter with secure online balance top-ups, transaction history, and instant
+                            payments. Experience the future of urban mobility in Karachi today.
+                        </p>
+                        <div class="flex flex-wrap gap-md pt-md">
+                            <button onclick="window.location.href='verify_card_karachi_breeze.html'" ; class="px-3xl py-md bg-primary text-on-primary rounded-xl font-headline-md shadow-lg
+                                shadow-primary/20 hover:scale-[1.02] transition-transform active:opacity-80">
+                                Recharge Now
+                            </button>
+                            <button
+                                class="px-3xl py-md bg-surface-container-lowest text-secondary border border-secondary rounded-xl font-headline-md hover:bg-secondary-container/10 transition-all active:opacity-80">
+                                Check Balance
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative h-[500px] hidden md:block">
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary rounded-full blur-[120px] opacity-10">
+                        </div>
+                        <div
+                            class="relative z-10 w-full h-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white transform rotate-2">
+                            <img alt="Modern transit" class="w-full h-full object-cover"
+                                data-alt="A side view of a sleek, ultra-modern hybrid commuter bus painted in vibrant lime green and white, cruising along a dedicated transit corridor in Karachi. The lighting is crisp morning sunlight, creating sharp shadows and highlighting the aerodynamic curves of the vehicle. The scene is clean, efficient, and professional, embodying the technological advancement of a smart transit initiative in a bustling urban environment. Soft bokeh effects blur the background skyscrapers of the city."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN8XgZcnHsL3nzhNnlQ_O4OYuD3jRKl4cRfkkAtsBVEvXmFMByw6yoVwrBOSl7Fy796e_4zuJTTyEQPvA9PICjGvUSVUI1ygJLYTX2tEz-XJl53mJ6BxYpR7Eu67K-xSqkRbIe13TSfeJAicnAoIW83ONnRIx03pny1ZaOiOZC0zKTWr5d_66a4bsbiiKaEsiSXGqNCidZg6CzgMMkC7qYWLr1GrGhRrtaT0SnfE3JfHwCVEXfn4qeKUo_F9PPcCuY1TJVHkkHf2qj" />
+                            <div
+                                class="absolute bottom-md left-md right-md glass-card p-md rounded-xl shadow-lg border border-white/40">
+                                <div class="flex items-center gap-md">
+                                    <div
+                                        class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary">
+                                        <span class="material-symbols-outlined"
+                                            data-icon="credit_card">credit_card</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-label-sm text-on-surface-variant">Active Smart Card</p>
+                                        <p class="font-headline-md text-on-surface">PK-7892-0012</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Stats Section -->
+            <section class="bg-surface-container-low py-3xl">
+                <div class="max-w-7xl mx-auto px-gutter">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-xl">
+                        <div class="text-center space-y-xs">
+                            <p class="text-display-lg font-display-lg text-primary">80</p>
+                            <p class="text-label-md text-on-surface-variant uppercase tracking-widest">Hybrid Buses</p>
+                        </div>
+                        <div class="text-center space-y-xs">
+                            <p class="text-display-lg font-display-lg text-primary">2–3</p>
+                            <p class="text-label-md text-on-surface-variant uppercase tracking-widest">Minute Frequency
+                            </p>
+                        </div>
+                        <div class="text-center space-y-xs">
+                            <p class="text-display-lg font-display-lg text-primary">21</p>
+                            <p class="text-label-md text-on-surface-variant uppercase tracking-widest">km Corridor</p>
+                        </div>
+                        <div class="text-center space-y-xs">
+                            <p class="text-display-lg font-display-lg text-primary">100k+</p>
+                            <p class="text-label-md text-on-surface-variant uppercase tracking-widest">Daily Riders</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Feature Bento Grid -->
+            <section class="py-3xl">
+                <div class="max-w-7xl mx-auto px-gutter">
+                    <div class="mb-2xl">
+                        <h2 class="text-headline-lg font-headline-lg text-on-background">Modern Features for Seamless
+                            Travel</h2>
+                        <p class="text-body-md text-on-surface-variant mt-sm">Built with advanced fintech infrastructure
+                            for reliability.</p>
+                    </div>
+                    <div class="bento-grid">
+                        <!-- Instant Recharge -->
+                        <div
+                            class="col-span-12 md:col-span-8 bg-surface-container-lowest border border-outline-variant p-2xl rounded-3xl flex flex-col md:flex-row gap-xl items-center group hover:shadow-xl transition-all">
+                            <div class="flex-1 space-y-md">
+                                <div
+                                    class="w-14 h-14 bg-primary-container rounded-2xl flex items-center justify-center text-on-primary-container">
+                                    <span class="material-symbols-outlined text-3xl" data-icon="bolt">bolt</span>
+                                </div>
+                                <h3 class="text-headline-md font-headline-md">Instant Recharge</h3>
+                                <p class="text-body-md text-on-surface-variant">Top up your card from anywhere, anytime.
+                                    Funds are applied instantly to your account using our real-time synchronization
+                                    gateway.</p>
+                                <a class="inline-flex items-center text-primary font-bold hover:gap-sm transition-all"
+                                    href="#">
+                                    Try it now <span class="material-symbols-outlined ml-1"
+                                        data-icon="arrow_forward">arrow_forward</span>
+                                </a>
+                            </div>
+                            <div
+                                class="flex-1 w-full h-48 md:h-64 rounded-xl overflow-hidden border border-outline-variant">
+                                <img alt="Recharge interface"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                    data-alt="A clean, minimalist high-fidelity UI mockup of a mobile banking application displayed on a modern smartphone. The interface shows a 'Recharge Successful' confirmation screen with soft green checkmarks and smooth typography. The aesthetic is professional and fintech-oriented, using a palette of soft whites and Karachi Breeze green. The background is a blurred office setting with soft, natural daylight, conveying security and trust."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaFhRCxjcmkQj_cwwC-n8041iNir0Wv6O-GOZsL_9uLhpJxJlNihHqfC0uDNq1a9dbZ24cT7e5bN-bINNUzByVR6aSLZetywvocgMcOz0jP8BcQCJQB_x5rqVDErIP-S74YEeB4gi1DvfBaALewe5uiLRwahJERbXL4YM9xtpFFXQUiy_GCpeVBlpwH245s1qu-DVwvvUxNdEB5P6uvL9ErTf0gj81_cf-FhbO3uCcFsjklPCJxoya5DdzEMEQBvRRHRPpwd4m1Dq-" />
+                            </div>
+                        </div>
+                        <!-- Secure Payments -->
+                        <div
+                            class="col-span-12 md:col-span-4 bg-secondary-container/10 border border-secondary/20 p-2xl rounded-3xl space-y-md group hover:shadow-xl transition-all">
+                            <div
+                                class="w-14 h-14 bg-secondary rounded-2xl flex items-center justify-center text-on-secondary">
+                                <span class="material-symbols-outlined text-3xl"
+                                    data-icon="shield_lock">shield_lock</span>
+                            </div>
+                            <h3 class="text-headline-md font-headline-md text-secondary">Secure Payments</h3>
+                            <p class="text-body-md text-on-surface-variant">Bank-grade encryption for every transaction.
+                                We support all major banks and local payment gateways including Easypaisa and JazzCash.
+                            </p>
+                        </div>
+                        <!-- Real-Time Balance -->
+                        <div
+                            class="col-span-12 md:col-span-4 bg-surface-container-high border border-outline-variant p-2xl rounded-3xl space-y-md group hover:shadow-xl transition-all">
+                            <div
+                                class="w-14 h-14 bg-surface rounded-2xl flex items-center justify-center text-primary shadow-sm">
+                                <span class="material-symbols-outlined text-3xl"
+                                    data-icon="account_balance_wallet">account_balance_wallet</span>
+                            </div>
+                            <h3 class="text-headline-md font-headline-md">Real-Time Balance</h3>
+                            <p class="text-body-md text-on-surface-variant">Never get caught off guard. Monitor your
+                                card balance and transit usage in real-time through our dashboard.</p>
+                        </div>
+                        <!-- Transaction History -->
+                        <div
+                            class="col-span-12 md:col-span-8 bg-on-background text-inverse-on-surface p-2xl rounded-3xl flex flex-col md:flex-row gap-xl items-center group hover:shadow-xl transition-all overflow-hidden relative">
+                            <div class="flex-1 space-y-md relative z-10">
+                                <div
+                                    class="w-14 h-14 bg-primary-fixed-dim rounded-2xl flex items-center justify-center text-on-primary-fixed">
+                                    <span class="material-symbols-outlined text-3xl"
+                                        data-icon="history_edu">history_edu</span>
+                                </div>
+                                <h3 class="text-headline-md font-headline-md">Transaction History</h3>
+                                <p class="text-body-md text-outline-variant">View detailed logs of every trip and
+                                    recharge. Export statements for corporate reimbursement or personal expense
+                                    tracking.</p>
+                            </div>
+                            <div
+                                class="flex-1 w-full bg-white/5 rounded-xl p-md border border-white/10 backdrop-blur-md relative z-10">
+                                <div class="space-y-sm">
+                                    <div class="flex justify-between p-sm border-b border-white/10">
+                                        <span class="text-label-sm">Red Line - Civic Center</span>
+                                        <span class="font-bold text-error">-PKR 55</span>
+                                    </div>
+                                    <div class="flex justify-between p-sm border-b border-white/10">
+                                        <span class="text-label-sm">Recharge - HBL Pay</span>
+                                        <span class="font-bold text-primary">+PKR 500</span>
+                                    </div>
+                                    <div class="flex justify-between p-sm">
+                                        <span class="text-label-sm">Green Line - Numaish</span>
+                                        <span class="font-bold text-error">-PKR 35</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- CTA Section -->
+            <section class="py-3xl container max-w-7xl mx-auto px-gutter">
+                <div
+                    class="bg-primary text-on-primary rounded-[40px] p-2xl md:p-3xl text-center relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.15)_0%,transparent_70%)]">
+                    </div>
+                    <div class="relative z-10 max-w-2xl mx-auto space-y-lg">
+                        <h2 class="text-display-lg font-display-lg leading-tight">Ready to move faster across Karachi?
+                        </h2>
+                        <p class="text-body-lg text-primary-fixed-dim opacity-90">Join over 100,000 daily commuters who
+                            trust Karachi Breeze for their everyday travel. Get your smart card today.</p>
+                        <div class="flex flex-col sm:flex-row gap-md justify-center">
+                            <button
+                                class="px-3xl py-md bg-on-primary text-primary rounded-xl font-headline-md hover:shadow-2xl transition-all">Get
+                                Your Smart Card</button>
+                            <button
+                                class="px-3xl py-md bg-primary-container text-on-primary-container border border-on-primary/20 rounded-xl font-headline-md hover:bg-on-primary/10 transition-all">Find
+                                a Station</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer
+            class="bg-surface-container-lowest border-t border-outline-variant w-full py-xl px-gutter grid grid-cols-1 md:grid-cols-2 items-center gap-md">
+            <div class="space-y-md">
+                <div class="text-title-lg font-title-lg font-bold text-secondary">Karachi Breeze</div>
+                <p class="text-label-sm text-on-surface-variant max-w-md">© 2024 Karachi Breeze. A Government of Sindh
+                    Smart Transit Initiative. Committed to sustainable and efficient urban mobility.</p>
+            </div>
+            <div class="flex flex-wrap gap-lg md:justify-end">
+                <a class="text-on-surface-variant font-label-sm hover:text-secondary underline transition-all"
+                    href="#">Privacy Policy</a>
+                <a class="text-on-surface-variant font-label-sm hover:text-secondary underline transition-all"
+                    href="#">Terms of Service</a>
+                <a class="text-on-surface-variant font-label-sm hover:text-secondary underline transition-all"
+                    href="#">FAQ</a>
+                <a class="text-on-surface-variant font-label-sm hover:text-secondary underline transition-all"
+                    href="#">Support</a>
+            </div>
+        </footer>
+        <script>
+            // Simple scroll effect for Header
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 20) {
+                    header.classList.add('h-16', 'bg-surface/95', 'backdrop-blur-md');
+                    header.classList.remove('h-20');
+                } else {
+                    header.classList.remove('h-16', 'bg-surface/95', 'backdrop-blur-md');
+                    header.classList.add('h-20');
+                }
+            });
+
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-8');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.bento-grid > div').forEach(card => {
+                card.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+                observer.observe(card);
+            });
+        </script>
+    </body>
+
+</html>

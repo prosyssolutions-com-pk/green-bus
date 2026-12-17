@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Support Center | Karachi Breeze</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+            rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+            rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&display=swap"
+            rel="stylesheet" />
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "inverse-on-surface": "#f3f0ef",
+                            "tertiary-fixed-dim": "#ffb786",
+                            "tertiary": "#954900",
+                            "primary-fixed-dim": "#a0d74d",
+                            "outline": "#737a66",
+                            "on-secondary": "#ffffff",
+                            "on-tertiary-fixed": "#311400",
+                            "on-primary-fixed-variant": "#324f00",
+                            "secondary-fixed": "#ffd7f5",
+                            "on-error-container": "#93000a",
+                            "primary": "#446900",
+                            "surface-container-highest": "#e4e2e1",
+                            "outline-variant": "#c3c9b3",
+                            "on-secondary-fixed-variant": "#781f76",
+                            "surface-container-high": "#eae8e7",
+                            "inverse-primary": "#a0d74d",
+                            "on-primary": "#ffffff",
+                            "on-surface-variant": "#434938",
+                            "background": "#fcf9f8",
+                            "error-container": "#ffdad6",
+                            "tertiary-fixed": "#ffdcc6",
+                            "on-background": "#1b1c1b",
+                            "error": "#ba1a1a",
+                            "surface-tint": "#446900",
+                            "on-surface": "#1b1c1b",
+                            "on-tertiary-container": "#884200",
+                            "on-tertiary": "#ffffff",
+                            "surface-container-low": "#f6f3f2",
+                            "secondary-fixed-dim": "#ffaaf4",
+                            "surface-container": "#f0edec",
+                            "surface-bright": "#fcf9f8",
+                            "on-error": "#ffffff",
+                            "secondary": "#943a8f",
+                            "surface-container-lowest": "#ffffff",
+                            "secondary-container": "#ff97f4",
+                            "on-primary-container": "#3e5f00",
+                            "surface": "#fcf9f8",
+                            "primary-container": "#a5dc51",
+                            "primary-fixed": "#bbf466",
+                            "inverse-surface": "#303030",
+                            "on-tertiary-fixed-variant": "#723600",
+                            "on-secondary-fixed": "#380038",
+                            "surface-variant": "#e4e2e1",
+                            "on-secondary-container": "#7d247a",
+                            "surface-dim": "#dcd9d9",
+                            "tertiary-container": "#ffbd91",
+                            "on-primary-fixed": "#121f00"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "3xl": "64px",
+                            "unit": "8px",
+                            "sm": "8px",
+                            "gutter": "16px",
+                            "container-margin-desktop": "48px",
+                            "2xl": "48px",
+                            "xs": "4px",
+                            "lg": "24px",
+                            "md": "16px",
+                            "container-margin-mobile": "16px",
+                            "xl": "32px"
+                        },
+                        "fontFamily": {
+                            "headline-md": ["Hanken Grotesk"],
+                            "headline-lg": ["Hanken Grotesk"],
+                            "label-md": ["Hanken Grotesk"],
+                            "display-lg": ["Hanken Grotesk"],
+                            "headline-lg-mobile": ["Hanken Grotesk"],
+                            "label-sm": ["Hanken Grotesk"],
+                            "body-lg": ["Hanken Grotesk"],
+                            "body-md": ["Hanken Grotesk"],
+                            "title-lg": ["Hanken Grotesk"]
+                        },
+                        "fontSize": {
+                            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                        }
+                    },
+                },
+            }
+        </script>
+        <style>
+            body {
+                font-family: 'Hanken Grotesk', sans-serif;
+            }
+
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                display: inline-block;
+                vertical-align: middle;
+            }
+
+            .faq-accordion[open] .faq-icon {
+                transform: rotate(180deg);
+            }
+
+            .custom-glass {
+                background: rgba(255, 255, 255, 0.8);
+                backdrop-filter: blur(8px);
+            }
+        </style>
+    </head>
+
+    <body class="bg-surface text-on-surface">
+        <!-- TopNavBar -->
+        <header
+            class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-20 max-w-7xl mx-auto shadow-sm bg-surface dark:bg-on-background">
+            <div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">Karachi
+                Breeze</div>
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex gap-xl items-center">
+                <a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors text-label-md font-label-md"
+                    href="../index.html">Home</a>
+                <a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors text-label-md font-label-md"
+                    href="../service.html">Services</a>
+                <a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors text-label-md font-label-md"
+                    href="./recharge.html">Recharge</a>
+                <a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 text-label-md font-label-md"
+                    href="#">Contact</a>
+            </nav>
+            <div class="flex gap-md">
+                <button class="p-sm rounded-full hover:bg-surface-container transition-colors">
+                    <span class="material-symbols-outlined text-primary">notifications</span>
+                </button>
+                <button class="p-sm rounded-full hover:bg-surface-container transition-colors">
+                    <span class="material-symbols-outlined text-primary">account_circle</span>
+                </button>
+            </div>
+        </header>
+        <main class="pt-20">
+            <!-- Hero Section -->
+            <section class="relative h-[400px] flex items-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img class="w-full h-full object-cover"
+                        data-alt="A futuristic transit operations center featuring large digital displays showing real-time bus routes across a metropolitan city. The lighting is cool-toned with Breeze Green accents, emphasizing a modern fintech and high-performance government facility aesthetic. The atmosphere is professional, clean, and technologically advanced, with soft ambient light reflecting off glass surfaces."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD59KOSQAMosVTI_PTZW302J_hTNXIDFSqDcnkopFX2JdkMlGpChSI8HuXh28S0fsIXfhUkr34mOg8Tt3xhrgXHRe87ASBC-15p6PSLaL1vMpiqa6rzDDGMA8aiZJs2D_5s3NBt0BPOD7M2s5BkzwwTROEXQUaKbXraZ8bQ5P0UeKCEDs2YNCfQIStTxIf2qhoeELTeclt_fKTkxrnsBBRYgXRAq1K3JDwf1cHpbqH2RLinUZDB6OggzYM2cY4giWGBB4cdaCosGM9" />
+                    <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent">
+                    </div>
+                </div>
+                <div class="relative z-10 max-w-7xl mx-auto px-gutter w-full">
+                    <div class="max-w-2xl">
+                        <h1 class="text-display-lg font-display-lg text-on-surface mb-md">Support Center</h1>
+                        <p class="text-body-lg font-body-lg text-on-surface-variant">We're here to help you move
+                            seamlessly through the city. Find answers or get in touch with our team.</p>
+                        <div class="mt-xl flex flex-wrap gap-md">
+                            <div
+                                class="flex items-center gap-sm bg-primary-container px-md py-sm rounded-xl text-on-primary-container">
+                                <span class="material-symbols-outlined"
+                                    style="font-variation-settings: 'FILL' 1;">bolt</span>
+                                <span class="font-label-md text-label-md">Average response: 2 hours</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-sm bg-secondary-container px-md py-sm rounded-xl text-on-secondary-container">
+                                <span class="material-symbols-outlined"
+                                    style="font-variation-settings: 'FILL' 1;">support_agent</span>
+                                <span class="font-label-md text-label-md">24/7 Phone Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Main Content Grid -->
+            <section class="max-w-7xl mx-auto px-gutter py-3xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+                    <!-- Contact Form & Info (Col 1-7) -->
+                    <div class="lg:col-span-7 space-y-xl">
+                        <div
+                            class="bg-surface-container-low rounded-3xl p-xl shadow-sm border border-outline-variant/30">
+                            <h2 class="text-headline-lg font-headline-lg text-on-surface mb-lg">Send us a message</h2>
+                            <form class="space-y-md" id="contactForm">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                                    <div class="space-y-xs">
+                                        <label
+                                            class="text-label-md font-label-md text-on-surface-variant block ml-xs">Full
+                                            Name</label>
+                                        <input
+                                            class="w-full px-md py-sm rounded-xl border border-outline-variant bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                                            placeholder="John Doe" type="text" />
+                                    </div>
+                                    <div class="space-y-xs">
+                                        <label
+                                            class="text-label-md font-label-md text-on-surface-variant block ml-xs">Email
+                                            Address</label>
+                                        <input
+                                            class="w-full px-md py-sm rounded-xl border border-outline-variant bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                                            placeholder="john@example.com" type="email" />
+                                    </div>
+                                </div>
+                                <div class="space-y-xs">
+                                    <label
+                                        class="text-label-md font-label-md text-on-surface-variant block ml-xs">Inquiry
+                                        Type</label>
+                                    <select
+                                        class="w-full px-md py-sm rounded-xl border border-outline-variant bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                                        <option>Fare & Card Issues</option>
+                                        <option>Route Information</option>
+                                        <option>Report an Incident</option>
+                                        <option>General Feedback</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-xs">
+                                    <label
+                                        class="text-label-md font-label-md text-on-surface-variant block ml-xs">Message</label>
+                                    <textarea
+                                        class="w-full px-md py-sm rounded-xl border border-outline-variant bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                                        placeholder="How can we assist you today?" rows="5"></textarea>
+                                </div>
+                                <button
+                                    class="w-full md:w-auto bg-primary text-white font-label-md text-label-md py-md px-3xl rounded-xl hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-sm"
+                                    type="submit">
+                                    Submit Inquiry
+                                    <span class="material-symbols-outlined">send</span>
+                                </button>
+                            </form>
+                        </div>
+                        <!-- Contact Details Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                            <div
+                                class="bg-white p-lg rounded-3xl border border-outline-variant/30 flex items-start gap-md hover:shadow-md transition-all group">
+                                <div
+                                    class="bg-primary-container p-sm rounded-xl text-on-primary-container group-hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 1;">call</span>
+                                </div>
+                                <div>
+                                    <p class="text-label-sm font-label-sm text-outline uppercase tracking-wider">
+                                        Helpline</p>
+                                    <h3 class="text-title-lg font-title-lg text-on-surface">111-BREEZE-00</h3>
+                                    <p class="text-body-md font-body-md text-on-surface-variant">Toll-free across
+                                        Karachi</p>
+                                </div>
+                            </div>
+                            <div
+                                class="bg-white p-lg rounded-3xl border border-outline-variant/30 flex items-start gap-md hover:shadow-md transition-all group">
+                                <div
+                                    class="bg-tertiary-container p-sm rounded-xl text-on-tertiary-container group-hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 1;">mail</span>
+                                </div>
+                                <div>
+                                    <p class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Email
+                                        Support</p>
+                                    <h3 class="text-title-lg font-title-lg text-on-surface">help@kbreeze.pk</h3>
+                                    <p class="text-body-md font-body-md text-on-surface-variant">Official support
+                                        channel</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ Section (Col 8-12) -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-surface-container-high rounded-3xl p-xl h-full">
+                            <h2 class="text-headline-lg font-headline-lg text-on-surface mb-lg">Frequently Asked
+                                Questions</h2>
+                            <div class="space-y-sm">
+                                <!-- Accordion Item 1 -->
+                                <details
+                                    class="faq-accordion group bg-surface rounded-2xl border border-outline-variant/20 overflow-hidden transition-all duration-300">
+                                    <summary class="flex justify-between items-center p-lg cursor-pointer list-none">
+                                        <span class="text-title-lg font-title-lg text-on-surface pr-md">How do I
+                                            recharge my Breeze Card?</span>
+                                        <span
+                                            class="faq-icon material-symbols-outlined text-primary transition-transform duration-300">expand_more</span>
+                                    </summary>
+                                    <div class="px-lg pb-lg text-body-md font-body-md text-on-surface-variant">
+                                        You can recharge your card at any Karachi Breeze station vending machine, via
+                                        our official mobile app, or through partner fintech apps like JazzCash and
+                                        Easypaisa.
+                                    </div>
+                                </details>
+                                <!-- Accordion Item 2 -->
+                                <details
+                                    class="faq-accordion group bg-surface rounded-2xl border border-outline-variant/20 overflow-hidden transition-all duration-300">
+                                    <summary class="flex justify-between items-center p-lg cursor-pointer list-none">
+                                        <span class="text-title-lg font-title-lg text-on-surface pr-md">What are the
+                                            operational hours?</span>
+                                        <span
+                                            class="faq-icon material-symbols-outlined text-primary transition-transform duration-300">expand_more</span>
+                                    </summary>
+                                    <div class="px-lg pb-lg text-body-md font-body-md text-on-surface-variant">
+                                        Karachi Breeze operates daily from 6:00 AM to 11:00 PM. During public holidays,
+                                        schedules may vary. Please check the 'Services' tab for real-time updates.
+                                    </div>
+                                </details>
+                                <!-- Accordion Item 3 -->
+                                <details
+                                    class="faq-accordion group bg-surface rounded-2xl border border-outline-variant/20 overflow-hidden transition-all duration-300">
+                                    <summary class="flex justify-between items-center p-lg cursor-pointer list-none">
+                                        <span class="text-title-lg font-title-lg text-on-surface pr-md">I lost my card,
+                                            what should I do?</span>
+                                        <span
+                                            class="faq-icon material-symbols-outlined text-primary transition-transform duration-300">expand_more</span>
+                                    </summary>
+                                    <div class="px-lg pb-lg text-body-md font-body-md text-on-surface-variant">
+                                        If your card is registered, you can block it instantly via the app or call our
+                                        helpline. The remaining balance can be transferred to a new card at any station
+                                        customer center.
+                                    </div>
+                                </details>
+                                <!-- Accordion Item 4 -->
+                                <details
+                                    class="faq-accordion group bg-surface rounded-2xl border border-outline-variant/20 overflow-hidden transition-all duration-300">
+                                    <summary class="flex justify-between items-center p-lg cursor-pointer list-none">
+                                        <span class="text-title-lg font-title-lg text-on-surface pr-md">Are students
+                                            eligible for discounts?</span>
+                                        <span
+                                            class="faq-icon material-symbols-outlined text-primary transition-transform duration-300">expand_more</span>
+                                    </summary>
+                                    <div class="px-lg pb-lg text-body-md font-body-md text-on-surface-variant">
+                                        Yes, students with a valid institutional ID are eligible for a 50% fare
+                                        reduction. Please visit our main office at Civic Center for the Student Breeze
+                                        Pass issuance.
+                                    </div>
+                                </details>
+                            </div>
+                            <div class="mt-xl p-lg bg-primary/5 rounded-2xl border border-primary/20">
+                                <p class="text-body-md font-body-md text-primary font-semibold mb-sm">Didn't find your
+                                    answer?</p>
+                                <p class="text-label-sm font-label-sm text-on-surface-variant mb-md">Our live support
+                                    agents are available for a chat during operational hours.</p>
+                                <button
+                                    class="flex items-center gap-sm text-primary font-bold hover:gap-md transition-all">
+                                    Start Live Chat
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Location Section -->
+            <section class="bg-surface-container-low py-3xl">
+                <div class="max-w-7xl mx-auto px-gutter">
+                    <div class="flex flex-col md:flex-row items-center gap-xl">
+                        <div class="md:w-1/2">
+                            <h2 class="text-headline-lg font-headline-lg text-on-surface mb-md">Visit our Head Office
+                            </h2>
+                            <p class="text-body-lg font-body-lg text-on-surface-variant mb-lg">For corporate inquiries,
+                                tenders, and official documentation, please visit our central management office.</p>
+                            <div class="space-y-md">
+                                <div class="flex items-start gap-md">
+                                    <span class="material-symbols-outlined text-secondary">location_on</span>
+                                    <div>
+                                        <p class="text-title-lg font-title-lg text-on-surface">Karachi Transit Authority
+                                        </p>
+                                        <p class="text-body-md font-body-md text-on-surface-variant">Civic Center,
+                                            Gulshan-e-Iqbal, Karachi, Pakistan</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-md">
+                                    <span class="material-symbols-outlined text-secondary">schedule</span>
+                                    <div>
+                                        <p class="text-title-lg font-title-lg text-on-surface">Visiting Hours</p>
+                                        <p class="text-body-md font-body-md text-on-surface-variant">Mon - Fri: 9:00 AM
+                                            - 5:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="md:w-1/2 w-full h-[350px] rounded-3xl overflow-hidden shadow-lg border-4 border-white">
+                            <img class="w-full h-full object-cover"
+                                data-alt="A high-quality architectural photograph of a modern glass-and-steel building located in the heart of Karachi. The setting is bright and sunny, highlighting clean architectural lines and a professional atmosphere. Surrounding the building are well-maintained urban spaces with subtle hints of green transit infrastructure. The overall style is corporate, reliable, and optimistic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI5Xy8F7fyte-juOUW9tSkZdtDTjD3mO-ThDJIyf5d-dg7nI9OZ4YIzPoaN-vt8BAn7tKfy-g0PaOg0V3-8vX2hLvKixhEadfwwWrXZwFCw_8R2TFHvn5MqiNNtVOKurIhCH3SlXwxSXpU0U3_luZZVaIF_IcTYVWOE9NlNXOzQDu4iIyd9BBkZMQi7t_Z6iCwGmb007YTqkgA23jgcrfSMj4KsyRVaNhPRFDvAej_uJ5CjUxQ3_HKByqBb8bbQrRUfxEdhOwuZkJP" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer
+            class="w-full py-xl px-gutter grid grid-cols-1 md:grid-cols-2 items-center gap-md bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+            <div class="flex flex-col gap-sm">
+                <div class="text-title-lg font-title-lg font-bold text-secondary dark:text-secondary-fixed-dim">Karachi
+                    Breeze</div>
+                <p class="text-body-md font-body-md text-on-surface-variant dark:text-outline-variant">© 2024 Karachi
+                    Breeze. A Government of Sindh Smart Transit Initiative.</p>
+            </div>
+            <div class="flex flex-wrap md:justify-end gap-md">
+                <a class="text-on-surface-variant dark:text-outline-variant text-label-sm font-label-sm hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all"
+                    href="#">Privacy Policy</a>
+                <a class="text-on-surface-variant dark:text-outline-variant text-label-sm font-label-sm hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all"
+                    href="#">Terms of Service</a>
+                <a class="text-on-surface-variant dark:text-outline-variant text-label-sm font-label-sm hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all"
+                    href="#">FAQ</a>
+                <a class="text-on-surface-variant dark:text-outline-variant text-label-sm font-label-sm hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all"
+                    href="#">Support</a>
+            </div>
+        </footer>
+        <script>
+            // Simple micro-interaction for form submission
+            document.getElementById('contactForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const btn = e.target.querySelector('button');
+                const originalContent = btn.innerHTML;
+
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Sending...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Message Sent!';
+                    btn.classList.replace('bg-primary', 'bg-primary-container');
+                    btn.classList.replace('text-white', 'text-on-primary-container');
+
+                    setTimeout(() => {
+                        btn.innerHTML = originalContent;
+                        btn.disabled = false;
+                        btn.classList.replace('bg-primary-container', 'bg-primary');
+                        btn.classList.replace('text-on-primary-container', 'text-white');
+                        e.target.reset();
+                    }, 3000);
+                }, 1500);
+            });
+
+            // Close other accordions when one is opened
+            const accordions = document.querySelectorAll('.faq-accordion');
+            accordions.forEach(acc => {
+                acc.addEventListener('toggle', () => {
+                    if (acc.open) {
+                        accordions.forEach(other => {
+                            if (other !== acc) other.open = false;
+                        });
+                    }
+                });
+            });
+        </script>
+    </body>
+
+</html>

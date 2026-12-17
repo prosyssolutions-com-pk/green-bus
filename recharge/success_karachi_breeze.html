@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Recharge Successful | Karachi Breeze</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap"
+            rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet" />
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                display: inline-block;
+                line-height: 1;
+            }
+
+            body {
+                font-family: 'Hanken Grotesk', sans-serif;
+                background-color: #fcf9f8;
+                overflow-x: hidden;
+            }
+
+            .success-bg-glow {
+                background: radial-gradient(circle at center, rgba(165, 220, 81, 0.15) 0%, rgba(252, 249, 248, 0) 70%);
+            }
+
+            .confetti-canvas {
+                pointer-events: none;
+                position: absolute;
+                inset: 0;
+                z-index: 0;
+            }
+        </style>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "inverse-on-surface": "#f3f0ef",
+                            "tertiary-fixed-dim": "#ffb786",
+                            "tertiary": "#954900",
+                            "primary-fixed-dim": "#a0d74d",
+                            "outline": "#737a66",
+                            "on-secondary": "#ffffff",
+                            "on-tertiary-fixed": "#311400",
+                            "on-primary-fixed-variant": "#324f00",
+                            "secondary-fixed": "#ffd7f5",
+                            "on-error-container": "#93000a",
+                            "primary": "#446900",
+                            "surface-container-highest": "#e4e2e1",
+                            "outline-variant": "#c3c9b3",
+                            "on-secondary-fixed-variant": "#781f76",
+                            "surface-container-high": "#eae8e7",
+                            "inverse-primary": "#a0d74d",
+                            "on-primary": "#ffffff",
+                            "on-surface-variant": "#434938",
+                            "background": "#fcf9f8",
+                            "error-container": "#ffdad6",
+                            "tertiary-fixed": "#ffdcc6",
+                            "on-background": "#1b1c1b",
+                            "error": "#ba1a1a",
+                            "surface-tint": "#446900",
+                            "on-surface": "#1b1c1b",
+                            "on-tertiary-container": "#884200",
+                            "on-tertiary": "#ffffff",
+                            "surface-container-low": "#f6f3f2",
+                            "secondary-fixed-dim": "#ffaaf4",
+                            "surface-container": "#f0edec",
+                            "surface-bright": "#fcf9f8",
+                            "on-error": "#ffffff",
+                            "secondary": "#943a8f",
+                            "surface-container-lowest": "#ffffff",
+                            "secondary-container": "#ff97f4",
+                            "on-primary-container": "#3e5f00",
+                            "surface": "#fcf9f8",
+                            "primary-container": "#a5dc51",
+                            "primary-fixed": "#bbf466",
+                            "inverse-surface": "#303030",
+                            "on-tertiary-fixed-variant": "#723600",
+                            "on-secondary-fixed": "#380038",
+                            "surface-variant": "#e4e2e1",
+                            "on-secondary-container": "#7d247a",
+                            "surface-dim": "#dcd9d9",
+                            "tertiary-container": "#ffbd91",
+                            "on-primary-fixed": "#121f00"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "12px",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "3xl": "64px",
+                            "unit": "8px",
+                            "sm": "8px",
+                            "gutter": "16px",
+                            "container-margin-desktop": "48px",
+                            "2xl": "48px",
+                            "xs": "4px",
+                            "lg": "24px",
+                            "md": "16px",
+                            "container-margin-mobile": "16px",
+                            "xl": "32px"
+                        },
+                        "fontFamily": {
+                            "headline-md": ["Hanken Grotesk"],
+                            "headline-lg": ["Hanken Grotesk"],
+                            "label-md": ["Hanken Grotesk"],
+                            "display-lg": ["Hanken Grotesk"],
+                            "headline-lg-mobile": ["Hanken Grotesk"],
+                            "label-sm": ["Hanken Grotesk"],
+                            "body-lg": ["Hanken Grotesk"],
+                            "body-md": ["Hanken Grotesk"],
+                            "title-lg": ["Hanken Grotesk"]
+                        },
+                        "fontSize": {
+                            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                        }
+                    }
+                }
+            }
+        </script>
+    </head>
+
+    <body
+        class="bg-background text-on-surface min-h-screen flex flex-col items-center justify-center relative px-gutter py-xl">
+        <!-- Subtle Background Element -->
+        <div class="fixed inset-0 success-bg-glow -z-10"></div>
+        <canvas class="confetti-canvas" id="confetti"></canvas>
+        <main class="w-full max-w-lg mx-auto">
+            <!-- Success Illustration & Header -->
+            <section class="text-center mb-xl">
+                <div class="relative inline-block mb-lg">
+                    <div
+                        class="w-32 h-32 rounded-full bg-primary-container flex items-center justify-center animate-bounce shadow-lg shadow-primary-container/20">
+                        <span class="material-symbols-outlined text-on-primary-container text-[64px]"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    </div>
+                    <!-- Animated Rings -->
+                    <div class="absolute inset-0 rounded-full border-4 border-primary/20 scale-125 animate-ping"></div>
+                </div>
+                <h1 class="font-headline-lg text-headline-lg text-on-background mb-sm">Recharge Successful</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant">Your Breeze Card has been successfully
+                    topped up.</p>
+            </section>
+            <!-- Transaction Details Card -->
+            <div
+                class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm mb-xl overflow-hidden relative">
+                <div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+                <div class="flex flex-col gap-md">
+                    <!-- Status & Amount -->
+                    <div class="flex items-center justify-between pb-md border-b border-outline-variant">
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+                                Amount Added</p>
+                            <p class="font-headline-md text-headline-md text-primary mt-xs">PKR 1,500.00</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">New
+                                Balance</p>
+                            <p class="font-title-lg text-title-lg text-on-surface mt-xs">PKR 1,840.00</p>
+                        </div>
+                    </div>
+                    <!-- Secondary Info Grid -->
+                    <div class="grid grid-cols-2 gap-y-md gap-x-lg pt-sm">
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">Transaction ID</p>
+                            <p class="font-body-md text-body-md font-medium text-on-surface">KB-8829-X01J</p>
+                        </div>
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant text-right">Payment Mode</p>
+                            <p class="font-body-md text-body-md font-medium text-on-surface text-right">Digital Wallet
+                            </p>
+                        </div>
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">Date &amp; Time</p>
+                            <p class="font-body-md text-body-md font-medium text-on-surface">Nov 14, 2024 • 14:32</p>
+                        </div>
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant text-right">Card Number</p>
+                            <p class="font-body-md text-body-md font-medium text-on-surface text-right">•••• 4412</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Receipt Stylized Bottom Cutout (Dash Effect) -->
+                <div class="absolute -bottom-1 left-0 right-0 h-2 flex gap-1 px-1 overflow-hidden">
+                    <div class="flex-1 h-2 rounded-full bg-background border-t border-outline-variant"></div>
+                    <div class="flex-1 h-2 rounded-full bg-background border-t border-outline-variant"></div>
+                    <div class="flex-1 h-2 rounded-full bg-background border-t border-outline-variant"></div>
+                    <div class="flex-1 h-2 rounded-full bg-background border-t border-outline-variant"></div>
+                    <div class="flex-1 h-2 rounded-full bg-background border-t border-outline-variant"></div>
+                    <div class="flex-1 h-2 rounded-full bg-background border-t border-outline-variant"></div>
+                    <div class="flex-1 h-2 rounded-full bg-background border-t border-outline-variant"></div>
+                    <div class="flex-1 h-2 rounded-full bg-background border-t border-outline-variant"></div>
+                </div>
+            </div>
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-md">
+                <button onClick="window.location.href='user_dashboard_karachi_breeze.html'" ;
+                    class="w-full h-14 bg-primary text-on-primary rounded-xl font-title-lg flex items-center justify-center gap-sm hover:opacity-90 transition-all active:scale-[0.98]">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Return to Dashboard
+                </button>
+                <button
+                    class="w-full h-14 border-2 border-primary text-primary bg-transparent rounded-xl font-title-lg flex items-center justify-center gap-sm hover:bg-primary/5 transition-all active:scale-[0.98]">
+                    <span class="material-symbols-outlined">download</span>
+                    Download Receipt
+                </button>
+            </div>
+            <!-- Support Info -->
+            <p class="text-center mt-xl font-label-md text-label-md text-on-surface-variant">
+                Having trouble? <a class="text-secondary font-bold hover:underline" href="#">Contact Transit Support</a>
+            </p>
+        </main>
+        <!-- Visual Polish: Interactive Map Backdrop (Faded) -->
+        <div class="fixed bottom-0 left-0 w-full opacity-[0.03] pointer-events-none -z-20 h-1/2">
+            <img class="w-full h-full object-cover grayscale"
+                data-alt="A sophisticated digital topological map of a modern transit system network with glowing node points and sleek interconnected transit lines. The background is a clean minimalist off-white, reflecting a professional high-end fintech and urban movement aesthetic. Subtle grid lines and station markers are visible in a muted monochromatic palette with light green accents to match the primary brand identity."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcWpo4zw4AQkwRNkqbH86XwQMbghaNKrS-_OfQXk-l2hZ9Arp3z-db4BMsKciw0KQBaOfKfGDtn0OGi3wKiB9qrX07Ffde9_zRdHtyKsS1rk7ZvCWnVAEiXT4C2i5NcbtIBVTN80TWHeZ6B7SEeu6XhxW16NXTmLFCZipfh4dkUmB6XM3tDMYiQA2WwoOSOoah6yNLdRVWyXjvBA554NbGvCfpylZVKlwjaQrutOU5zBu2jM38U-8rX5zZfccvmbEdSnwwIze1N6Vx" />
+        </div>
+        <script>
+            // Simple Confetti Micro-interaction
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = -10;
+                    this.size = Math.random() * 8 + 4;
+                    this.speedX = Math.random() * 3 - 1.5;
+                    this.speedY = Math.random() * 3 + 2;
+                    this.color = ['#446900', '#a5dc51', '#943a8f', '#ff97f4'][Math.floor(Math.random() * 4)];
+                    this.rotation = Math.random() * 360;
+                    this.rotationSpeed = Math.random() * 5 - 2.5;
+                }
+
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    this.rotation += this.rotationSpeed;
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate((this.rotation * Math.PI) / 180);
+                    ctx.fillStyle = this.color;
+                    ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                    ctx.restore();
+                }
+            }
+
+            function init() {
+                for (let i = 0; i < 60; i++) {
+                    setTimeout(() => {
+                        particles.push(new Particle());
+                    }, i * 30);
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    p.update();
+                    p.draw();
+                    if (p.y > canvas.height) particles.splice(i, 1);
+                });
+                requestAnimationFrame(animate);
+            }
+
+            init();
+            animate();
+        </script>
+    </body>
+
+</html>
